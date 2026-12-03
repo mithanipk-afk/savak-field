@@ -92,11 +92,12 @@ try:
             continue
         code = p.get("grid:code") or p.get("s2:mgrs_tile") or it.id.split("_")[1]
         groups.setdefault(code, []).append(it)
-    chosen = []
+    chosen, spare = [], []
     for code, its in sorted(groups.items()):
         its.sort(key=lambda i: i.datetime, reverse=True)
         pick = its[:PER_TILE]
         chosen += pick
+        spare += its[PER_TILE:PER_TILE + 12]
         log("grid", code, "available", len(its), "using", [f"{i.datetime:%Y-%m-%d} cc={i.properties['eo:cloud_cover']:.2f}" for i in pick])
     scenes = []
     for it in chosen:
@@ -105,7 +106,11 @@ try:
             continue
         scenes.append({"id": it.id, "date": f"{it.datetime:%Y-%m-%d}", "href": a.href,
                        "bbox": it.bbox, "cc": it.properties["eo:cloud_cover"]})
-    log("scenes used", len(scenes))
+    def as_scene(it):
+        a = it.assets.get("visual")
+        return a and {"id": it.id, "date": f"{it.datetime:%Y-%m-%d}", "href": a.href, "bbox": it.bbox, "cc": it.properties["eo:cloud_cover"]}
+    fillers = [x for x in (as_scene(i) for i in sorted(spare, key=lambda i: i.datetime, reverse=True)) if x]
+    log("scenes used", len(scenes), "gap fillers available", len(fillers))
     if not scenes:
         raise SystemExit("no scenes")
 
@@ -152,6 +157,27 @@ try:
             if b == 0:
                 valid_any = valid.any(axis=0)
         del arrs
+        # fill gaps (edges of satellite passes) from extra scenes, newest first
+        holes = ~valid_any
+        if holes.mean() > 0.0002:
+            used = 0
+            for sc in fillers:
+                if used >= 10 or holes.mean() <= 0.0002:
+                    break
+                if not box(*sc["bbox"]).intersects(bb):
+                    continue
+                a = read_scene(sc, bounds)
+                if a is None:
+                    continue
+                ok = holes & (a > 0).all(axis=0)
+                if ok.any():
+                    out[:, ok] = a[:, ok]
+                    holes &= ~ok
+                    used += 1
+                    if sc not in scenes:
+                        scenes.append(sc)
+            valid_any = ~holes
+            log(f"  gap fill: {used} extra scenes, remaining gap {holes.mean():.4f}")
         for b in range(3):
             hist[b] += np.bincount(out[b][valid_any], minlength=256)
         np.save(os.path.join(tmp, f"{bx}_{by}.npy"), out)
