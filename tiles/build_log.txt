@@ -1,0 +1,52 @@
+AOI bounds (68.85944346735539, 24.73594055986934, 70.33327190542208, 25.79784942132328)
+zoom 8 tiles 3
+zoom 9 tiles 6
+zoom 10 tiles 17
+zoom 11 tiles 51
+zoom 12 tiles 167
+zoom 13 tiles 586
+zoom 14 tiles 2206
+scenes found 591
+grid MGRS-42RVN available 55 using ['2026-11-30 cc=0.01', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.01', '2026-11-08 cc=0.01']
+grid MGRS-42RVP available 57 using ['2026-11-30 cc=0.01', '2026-11-28 cc=0.01', '2026-11-23 cc=0.01', '2026-11-10 cc=0.01', '2026-11-08 cc=0.01']
+grid MGRS-42RWN available 55 using ['2026-11-30 cc=0.00', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.01', '2026-11-08 cc=0.00']
+grid MGRS-42RWP available 55 using ['2026-11-30 cc=0.00', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.01', '2026-11-08 cc=0.00']
+grid MGRS-42RXN available 52 using ['2026-11-30 cc=0.12', '2026-11-25 cc=0.09', '2026-11-20 cc=0.12', '2026-11-17 cc=1.16', '2026-11-15 cc=1.33']
+grid MGRS-42RXP available 62 using ['2026-11-30 cc=0.00', '2026-11-25 cc=0.00', '2026-11-20 cc=0.00', '2026-11-17 cc=0.04', '2026-11-15 cc=0.00']
+scenes used 30
+block 1/17 (707,436) scenes=5 valid=1.000 t=28s
+block 2/17 (707,437) scenes=10 valid=1.000 t=67s
+block 3/17 (708,436) scenes=10 valid=1.000 t=106s
+block 4/17 (708,437) scenes=20 valid=1.000 t=166s
+block 5/17 (708,438) scenes=10 valid=1.000 t=207s
+block 6/17 (709,436) scenes=5 valid=1.000 t=238s
+block 7/17 (709,437) scenes=10 valid=1.000 t=277s
+block 8/17 (709,438) scenes=5 valid=1.000 t=314s
+block 9/17 (709,439) scenes=5 valid=1.000 t=347s
+block 10/17 (710,436) scenes=5 valid=1.000 t=378s
+block 11/17 (710,437) scenes=10 valid=1.000 t=419s
+block 12/17 (710,438) scenes=5 valid=0.977 t=455s
+block 13/17 (711,436) scenes=10 valid=1.000 t=493s
+block 14/17 (711,437) scenes=20 valid=1.000 t=550s
+block 15/17 (711,438) scenes=10 valid=0.948 t=592s
+block 16/17 (712,436) scenes=5 valid=1.000 t=621s
+block 17/17 (712,437) scenes=10 valid=1.000 t=656s
+stretch lo [30, 42, 12] hi 255 gamma 0.85 sat 1.18
+pack p10_707_436.bin 34 tiles 0.55 MB
+pack p10_707_437.bin 16 tiles 0.29 MB
+pack p10_708_436.bin 220 tiles 3.47 MB
+pack p10_708_437.bin 327 tiles 4.85 MB
+pack p10_708_438.bin 212 tiles 3.44 MB
+pack p10_709_436.bin 86 tiles 1.28 MB
+pack p10_709_437.bin 341 tiles 5.19 MB
+pack p10_709_438.bin 339 tiles 5.5 MB
+pack p10_709_439.bin 80 tiles 1.44 MB
+pack p10_710_436.bin 178 tiles 2.92 MB
+pack p10_710_437.bin 341 tiles 5.45 MB
+pack p10_710_438.bin 153 tiles 2.73 MB
+pack p10_711_436.bin 296 tiles 4.37 MB
+pack p10_711_437.bin 338 tiles 5.05 MB
+pack p10_711_438.bin 30 tiles 0.45 MB
+pack p10_712_436.bin 8 tiles 0.13 MB
+pack p10_712_437.bin 28 tiles 0.42 MB
+DONE total 47.6 MB 3036 tiles time 745 s
