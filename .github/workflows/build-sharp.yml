@@ -1,0 +1,36 @@
+name: Build sharp map (AI)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['map-build/build_sr.py', 'map-build/aoi_sharp.geojson']
+permissions:
+  contents: write
+concurrency:
+  group: build-sharp
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install sen2sr mlstac rasterio pystac-client shapely pillow numpy
+      - name: Build sharp tiles
+        run: |
+          rm -f tiles/s12_*
+          python map-build/build_sr.py tiles
+      - name: Save to repo
+        if: always()
+        run: |
+          git config user.name "savak-map-bot"
+          git config user.email "savak-map-bot@users.noreply.github.com"
+          git add -A tiles
+          git commit -m "AI-sharpened map layer (Mirpur Khas)" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
