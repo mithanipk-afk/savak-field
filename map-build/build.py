@@ -46,7 +46,9 @@ try:
     )
 
     HERE = os.path.dirname(os.path.abspath(__file__))
-    aoi = shape(json.load(open(os.path.join(HERE, "aoi.geojson")))["geometry"])
+    AOIF = json.load(open(os.path.join(HERE, "aoi.geojson")))
+    aoi = shape(AOIF["geometry"])
+    AREA_NAME = AOIF.get("properties", {}).get("name", "Savak districts")
     W, S, E, N = aoi.bounds
     log("AOI bounds", aoi.bounds)
 
@@ -79,10 +81,10 @@ try:
 
     # ---------- scenes ----------
     cat = Client.open("https://earth-search.aws.element84.com/v1")
-    DATES = os.environ.get("S2_DATES", "2025-10-01/2026-12-03")
+    DATES = os.environ.get("S2_DATES", "2026-10-01/2026-12-03")
     PER_TILE = int(os.environ.get("S2_PER_TILE", "5"))
     search = cat.search(collections=["sentinel-2-l2a"], intersects=mapping(aoi), datetime=DATES,
-                        query={"eo:cloud_cover": {"lt": 3}}, max_items=1000)
+                        query={"eo:cloud_cover": {"lt": 3}}, max_items=3000)
     items = list(search.items())
     log("scenes found", len(items))
     groups = {}
@@ -160,12 +162,13 @@ try:
         # fill gaps (edges of satellite passes) from extra scenes, newest first
         holes = ~valid_any
         if holes.mean() > 0.0002:
-            used = 0
+            used = tried = 0
             for sc in fillers:
-                if used >= 10 or holes.mean() <= 0.0002:
+                if tried >= 4 or used >= 10 or holes.mean() <= 0.0002:
                     break
                 if not box(*sc["bbox"]).intersects(bb):
                     continue
+                tried += 1
                 a = read_scene(sc, bounds)
                 if a is None:
                     continue
@@ -290,7 +293,7 @@ try:
     dates = sorted(s["date"] for s in scenes)
     manifest = {
         "version": time.strftime("%Y%m%d%H%M"),
-        "name": "Mirpur Khas + Umerkot",
+        "name": AREA_NAME,
         "source": "Copernicus Sentinel-2 L2A true colour, median of the clearest recent scenes",
         "attribution": "Contains modified Copernicus Sentinel data " + (dates[0][:4] if dates[0][:4] == dates[-1][:4] else f"{dates[0][:4]}–{dates[-1][:4]}"),
         "imagery_from": dates[0], "imagery_to": dates[-1],

@@ -426,7 +426,7 @@ async function mapInit(){if(!(await mapOpen()))return;const man=await mget('meta
 
 /* ---------- mount: satellite canvas if downloaded, otherwise sketch + download box ---------- */
 function mapMount(){const slot=document.getElementById('mapslot');if(!slot)return;const p=S.plots[cur];
- if(!MAP.ready){MAP.cv=null;slot.innerHTML=`${mapSVG(p.corners)}<div class="mapget">${chip('layers','teal')}<div><b>Satellite map not on this phone yet</b>Download it once on wifi: Mirpur Khas and Umerkot${MAP.size?`, about ${MAP.size} MB`:''}. After that it works with no signal.</div><button class="btn alt" data-mapdl>Download</button></div>`;return}
+ if(!MAP.ready){MAP.cv=null;slot.innerHTML=`${mapSVG(p.corners)}<div class="mapget">${chip('layers','teal')}<div><b>Satellite map not on this phone yet</b>Download it once on wifi: ${MAP.area||'Karachi, Hyderabad, Mirpur Khas, Umerkot, Sanghar and Thatta'}${MAP.size?`, about ${MAP.size} MB`:''}. After that it works with no signal.</div><button class="btn alt" data-mapdl>Download</button></div>`;return}
  if(!MAP.el)mapBuild();
  slot.innerHTML='';slot.appendChild(MAP.el);
  const note=document.createElement('div');note.className='mapnote';
@@ -548,7 +548,7 @@ async function mapMenu(){const sz=MAP.man?(MAP.man.total_bytes/1048576).toFixed(
   try{const man=await mapFetchManifest();if(man.version===MAP.man.version){toast('The map is up to date');return}await mapDownload()}catch(e){alert(e.message)}return}
  if(await ask('Remove the satellite map?','This frees the space on the phone. Farmer forms are not affected. You can download it again on wifi.','Remove map')){await mclear();MAP.ready=false;MAP.man=null;MAP.files.clear();MAP.packs.clear();MAP.bmp.clear();mapWatch(false);MAP.el=null;MAP.lastPlot=-1;render();toast('Satellite map removed')}}
 app.addEventListener('click',e=>{const t=e.target.closest('[data-mapdl],[data-mapmenu]');if(!t)return;e.preventDefault();if(t.dataset.mapdl!==undefined)mapDownload();else mapMenu()});
-(async()=>{try{if(navigator.onLine&&location.protocol==='https:'){const m=await mapFetchManifest();MAP.size=Math.round(m.total_bytes/1048576);if(!MAP.ready){const s=document.querySelector('.mapget b');if(s)mapMount()}}}catch(e){}})();
+(async()=>{try{if(navigator.onLine&&location.protocol==='https:'){const m=await mapFetchManifest();MAP.size=Math.round(m.total_bytes/1048576);MAP.area=m.name;if(!MAP.ready){const s=document.querySelector('.mapget b');if(s)mapMount()}}}catch(e){}})();
 
 /* ---------- ZIP writer (stored, no compression) ---------- */
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
