@@ -430,7 +430,7 @@ function mapMount(){const slot=document.getElementById('mapslot');if(!slot)retur
  if(!MAP.el)mapBuild();
  slot.innerHTML='';slot.appendChild(MAP.el);
  const note=document.createElement('div');note.className='mapnote';
- note.innerHTML=`${ico('info')}<span>Long-press the map to drop a corner. Drag a numbered pin to move it. Imagery: Sentinel-2, ${fmtMonth(MAP.man.imagery_from)} to ${fmtMonth(MAP.man.imagery_to)}. <a href="#" data-mapmenu style="color:var(--g);font-weight:600">Map options</a></span>`;
+ note.innerHTML=`${ico('info')}<span>Long-press the map to drop a corner. Drag a numbered pin to move it. Imagery: Sentinel-2, ${fmtMonth(MAP.man.imagery_from)} to ${fmtMonth(MAP.man.imagery_to)}.${MAP.man.sharp?` ${esc(MAP.man.sharp.name)} is AI-sharpened to about 2.5 m when you zoom in (some detail is estimated).`:''} <a href="#" data-mapmenu style="color:var(--g);font-weight:600">Map options</a></span>`;
  if(MAP.newer){const u=document.createElement('div');u.className='mapget';u.innerHTML=`${chip('layers','teal')}<div><b>New map available</b>${esc(MAP.newer.name)}, about ${Math.round(MAP.newer.total_bytes/1048576)} MB. Update on wifi.</div><button class="btn alt" data-mapdl>Update</button>`;slot.appendChild(u)}
  slot.appendChild(note);
  MAP.cv=MAP.el.querySelector('canvas');MAP.ctx=MAP.cv.getContext('2d');
@@ -456,7 +456,7 @@ function mapWatch(on){if(!('geolocation' in navigator)||!window.isSecureContext)
 document.addEventListener('visibilitychange',()=>mapWatch(document.visibilityState==='visible'&&MAP.ready&&!!MAP.cv));
 
 /* ---------- tiles ---------- */
-function packFor(z,x,y){return z>=10?`p10_${x>>(z-10)}_${y>>(z-10)}.bin`:'p_low.bin'}
+function packFor(z,x,y){return z>=15?`s12_${x>>(z-12)}_${y>>(z-12)}.bin`:z>=10?`p10_${x>>(z-10)}_${y>>(z-10)}.bin`:'p_low.bin'}
 function loadPack(f){if(MAP.packs.has(f))return MAP.packs.get(f);const pr=(async()=>{const blob=await mget('packs',f);if(!blob)return null;const hl=new DataView(await blob.slice(0,4).arrayBuffer()).getUint32(0,true);const hdr=JSON.parse(await blob.slice(4,4+hl).text());return {blob,idx:hdr.tiles,start:4+hl}})();MAP.packs.set(f,pr);return pr}
 async function loadTile(z,x,y){const k=`${z}/${x}/${y}`;if(MAP.loading.has(k)||MAP.missing.has(k)||MAP.bmp.has(k))return;const f=packFor(z,x,y);if(!MAP.files.has(f)){MAP.missing.add(k);return}
  MAP.loading.add(k);try{const pk=await loadPack(f);const e=pk&&pk.idx[k];if(!e){MAP.missing.add(k);return}
@@ -470,10 +470,11 @@ function w2s(wx,wy){const s=256*2**MAP.z,c=MAP.cv;return [(wx-MAP.cx)*s+c.client
 function s2ll(sx,sy){const s=256*2**MAP.z,c=MAP.cv;return {lon:wx2lon(MAP.cx+(sx-c.clientWidth/2)/s),lat:wy2lat(MAP.cy+(sy-c.clientHeight/2)/s)}}
 function mapDraw(){const c=MAP.cv,x=MAP.ctx;if(!c||!c.isConnected)return;mapResize();const d=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;
  x.setTransform(d,0,0,d,0,0);x.fillStyle='#CBD3CA';x.fillRect(0,0,W,H);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
- const tz=Math.max(8,Math.min(14,Math.round(MAP.z))),n=2**tz,ts=256*2**(MAP.z-tz);
+ const MZ=(MAP.man&&MAP.man.maxzoom)||14;let sharpDrawn=false;const tz=Math.max(8,Math.min(MZ,Math.round(MAP.z))),n=2**tz,ts=256*2**(MAP.z-tz);
  const x0=Math.floor(MAP.cx*n-W/2/ts),x1=Math.floor(MAP.cx*n+W/2/ts),y0=Math.floor(MAP.cy*n-H/2/ts),y1=Math.floor(MAP.cy*n+H/2/ts);
  for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){if(ty<0||ty>=n)continue;const sx=(tx-MAP.cx*n)*ts+W/2,sy=(ty-MAP.cy*n)*ts+H/2;const k=`${tz}/${tx}/${ty}`;const bm=tileBmp(k);
-  if(bm){x.drawImage(bm,sx,sy,ts+.6,ts+.6);continue}
+  if(bm){x.drawImage(bm,sx,sy,ts+.6,ts+.6);if(tz>14)sharpDrawn=true;continue}
+  if(tz>14){const f=2**(tz-14);loadTile(14,Math.floor(tx/f),Math.floor(ty/f))}
   if(!MAP.missing.has(k))loadTile(tz,tx,ty);
   for(let pz=tz-1;pz>=8;pz--){const f=2**(tz-pz),px=Math.floor(tx/f),py=Math.floor(ty/f),pb=tileBmp(`${pz}/${px}/${py}`);if(pb){const sub=256/f;x.drawImage(pb,(tx-px*f)*sub,(ty-py*f)*sub,sub,sub,sx,sy,ts+.6,ts+.6);break}}}
  // plots
@@ -490,7 +491,7 @@ function mapDraw(){const c=MAP.cv,x=MAP.ctx;if(!c||!c.isConnected)return;mapResi
  const m=mpp(wy2lat(MAP.cy));let L=Math.pow(10,Math.floor(Math.log10(90*m)));if(L*5/m<=90)L*=5;else if(L*2/m<=90)L*=2;const bl=L/m;
  x.fillStyle='rgba(255,255,255,.85)';x.fillRect(8,H-26,bl+12,18);x.fillStyle='#15201A';x.fillRect(14,H-12,bl,2.5);x.font='600 10.5px system-ui,sans-serif';x.textAlign='left';x.textBaseline='alphabetic';x.fillText(L>=1000?L/1000+' km':L+' m',14,H-15);
  x.font='10px system-ui,sans-serif';x.textAlign='right';const cr=(MAP.man&&MAP.man.attribution)||'';const tw=x.measureText(cr).width;x.fillStyle='rgba(255,255,255,.75)';x.fillRect(W-tw-12,H-17,tw+8,15);x.fillStyle='#333';x.fillText(cr,W-8,H-6);
- if(MAP.z>14.6){x.font='600 11px system-ui,sans-serif';x.textAlign='left';const t='Zoomed past image detail (10 m)';const w2=x.measureText(t).width;x.fillStyle='rgba(11,61,43,.78)';x.fillRect(8,8,w2+14,22);x.fillStyle='#fff';x.fillText(t,15,23)}}
+ if(MAP.z>14.6){x.font='600 11px system-ui,sans-serif';x.textAlign='left';const t=sharpDrawn?'AI-sharpened, about 2.5 m':'Zoomed past image detail (10 m)';const w2=x.measureText(t).width;x.fillStyle='rgba(11,61,43,.78)';x.fillRect(8,8,w2+14,22);x.fillStyle='#fff';x.fillText(t,15,23)}}
 function label(x,t,cx,cy){x.font='700 12px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=3.5;x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(t,cx,cy);x.fillStyle='#fff';x.fillText(t,cx,cy)}
 function mpp(lat){return 40075016.686*Math.cos(lat*Math.PI/180)/(256*2**MAP.z)}
 function mapZoomAt(dz,sx,sy){const before=s2ll(sx,sy);MAP.z=Math.max(7,Math.min(19.5,MAP.z+dz));const s=256*2**MAP.z,c=MAP.cv;MAP.cx=lon2wx(before.lon)-(sx-c.clientWidth/2)/s;MAP.cy=lat2wy(before.lat)-(sy-c.clientHeight/2)/s;MAP.redraw()}
@@ -529,7 +530,7 @@ async function mapDownload(){if(!mdb){alert('This phone cannot store the map her
  const modal=document.getElementById('mapModal'),bar=document.getElementById('mapDlBar'),txt=document.getElementById('mapDlTxt');
  MAP.stop=false;document.getElementById('mapDlTitle').textContent='Downloading satellite map';txt.textContent='Checking…';bar.style.width='0';modal.classList.add('show');
  try{const man=await mapFetchManifest();const have=(await mget('meta','have'))||{};
-  const todo=man.packs.filter(p=>have[p.file]!==man.version);const total=man.packs.reduce((s,p)=>s+p.bytes,0);let done=total-todo.reduce((s,p)=>s+p.bytes,0);
+  const todo=man.packs.filter(p=>have[p.file]!==(p.v||man.version));const total=man.packs.reduce((s,p)=>s+p.bytes,0);let done=total-todo.reduce((s,p)=>s+p.bytes,0);
   try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();if(navigator.storage&&navigator.storage.estimate){const est=await navigator.storage.estimate();const need=total-done;if(est.quota&&est.quota-est.usage<need*1.15)throw new Error(`Not enough free space: the map needs ${(need/1048576).toFixed(0)} MB. Free some space on the phone and try again.`)}}catch(e){if(/space/.test(e.message))throw e}
   const show=()=>{bar.style.width=(done/total*100).toFixed(1)+'%';txt.textContent=`${(done/1048576).toFixed(0)} of ${(total/1048576).toFixed(0)} MB · ${Math.round(done/total*100)}%`};show();
   for(const p of todo){if(MAP.stop)break;let ok=false;
@@ -537,7 +538,7 @@ async function mapDownload(){if(!mdb){alert('This phone cannot store the map her
      const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done:fin,value}=await rd.read();if(fin)break;parts.push(value);got+=value.length;done+=value.length;show();if(MAP.stop){try{rd.cancel()}catch(e){}break}}
      if(MAP.stop){done-=got;break}
      if(got!==p.bytes){done-=got;throw new Error('incomplete')}
-     await mput('packs',p.file,new Blob(parts));have[p.file]=man.version;await mput('meta','have',have);ok=true}
+     await mput('packs',p.file,new Blob(parts));have[p.file]=(p.v||man.version);await mput('meta','have',have);ok=true}
     catch(e){if(/space|quota|full/i.test(e.message||String(e)))throw new Error('The phone storage is full. Free some space and tap Download again to resume.');if(attempt===2)throw new Error('The connection dropped. Tap Download again to resume where it stopped.')}}}
   if(MAP.stop){modal.classList.remove('show');toast('Stopped. Tap Download to resume.',4000);return}
   await mput('meta','manifest',man);MAP.man=man;MAP.files=new Set(man.packs.map(p=>p.file));MAP.ready=true;MAP.newer=null;MAP.packs.clear();MAP.missing.clear();MAP.bmp.forEach(b=>b.close&&b.close());MAP.bmp.clear();MAP.lastPlot=-1;
