@@ -21,7 +21,7 @@ jobs:
       - name: Install
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install sen2sr mlstac rasterio pystac-client shapely pillow numpy
+          pip install sen2sr mlstac rasterio pystac-client shapely pillow numpy matplotlib
       - name: Build sharp tiles
         run: |
           rm -f tiles/s12_*
