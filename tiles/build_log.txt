@@ -1,54 +1,165 @@
-AOI bounds (68.85944346735539, 24.73594055986934, 70.33327190542208, 25.79784942132328)
-zoom 8 tiles 3
-zoom 9 tiles 6
-zoom 10 tiles 17
-zoom 11 tiles 51
-zoom 12 tiles 167
-zoom 13 tiles 586
-zoom 14 tiles 2206
-scenes found 591
-grid MGRS-42RVN available 55 using ['2026-11-30 cc=0.01', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.01', '2026-11-08 cc=0.01']
-grid MGRS-42RVP available 57 using ['2026-11-30 cc=0.01', '2026-11-28 cc=0.01', '2026-11-23 cc=0.01', '2026-11-10 cc=0.01', '2026-11-08 cc=0.01']
-grid MGRS-42RWN available 55 using ['2026-11-30 cc=0.00', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.01', '2026-11-08 cc=0.00']
-grid MGRS-42RWP available 55 using ['2026-11-30 cc=0.00', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.01', '2026-11-08 cc=0.00']
-grid MGRS-42RXN available 52 using ['2026-11-30 cc=0.12', '2026-11-25 cc=0.09', '2026-11-20 cc=0.12', '2026-11-17 cc=1.16', '2026-11-15 cc=1.33']
-grid MGRS-42RXP available 62 using ['2026-11-30 cc=0.00', '2026-11-25 cc=0.00', '2026-11-20 cc=0.00', '2026-11-17 cc=0.04', '2026-11-15 cc=0.00']
-scenes used 30 gap fillers available 72
-block 1/17 (707,436) scenes=5 valid=1.000 t=25s
-block 2/17 (707,437) scenes=10 valid=1.000 t=60s
-block 3/17 (708,436) scenes=10 valid=1.000 t=95s
-block 4/17 (708,437) scenes=20 valid=1.000 t=151s
-block 5/17 (708,438) scenes=10 valid=1.000 t=187s
-block 6/17 (709,436) scenes=5 valid=1.000 t=214s
-block 7/17 (709,437) scenes=10 valid=1.000 t=252s
-block 8/17 (709,438) scenes=5 valid=1.000 t=284s
-block 9/17 (709,439) scenes=5 valid=1.000 t=313s
-block 10/17 (710,436) scenes=5 valid=1.000 t=340s
-block 11/17 (710,437) scenes=10 valid=1.000 t=375s
+AOI bounds (66.64393513807671, 23.701437528505224, 70.33373390566138, 26.43450111455686)
+zoom 8 tiles 8
+zoom 9 tiles 23
+zoom 10 tiles 66
+zoom 11 tiles 204
+zoom 12 tiles 714
+zoom 13 tiles 2609
+zoom 14 tiles 9921
+scenes found 388
+grid MGRS-41RRH available 13 using ['2026-11-26 cc=1.32', '2026-11-21 cc=0.00', '2026-11-16 cc=2.15', '2026-11-11 cc=0.06', '2026-11-06 cc=0.00']
+grid MGRS-41RRJ available 13 using ['2026-11-26 cc=0.09', '2026-11-23 cc=0.02', '2026-11-21 cc=0.01', '2026-11-16 cc=0.06', '2026-11-11 cc=0.09']
+grid MGRS-42QUM available 12 using ['2026-11-30 cc=0.06', '2026-11-28 cc=0.05', '2026-11-23 cc=0.03', '2026-11-10 cc=0.04', '2026-11-08 cc=0.16']
+grid MGRS-42QVM available 13 using ['2026-11-30 cc=0.53', '2026-11-28 cc=0.26', '2026-11-23 cc=0.26', '2026-11-10 cc=0.38', '2026-11-08 cc=0.24']
+grid MGRS-42RTN available 13 using ['2026-11-26 cc=1.26', '2026-11-21 cc=0.00', '2026-11-16 cc=2.13', '2026-11-11 cc=0.05', '2026-11-06 cc=0.00']
+grid MGRS-42RTP available 12 using ['2026-11-26 cc=0.07', '2026-11-23 cc=0.02', '2026-11-21 cc=0.01', '2026-11-16 cc=0.06', '2026-11-11 cc=0.14']
+grid MGRS-42RUN available 11 using ['2026-11-30 cc=0.02', '2026-11-28 cc=0.02', '2026-11-10 cc=0.01', '2026-11-08 cc=0.01', '2026-11-03 cc=0.01']
+grid MGRS-42RUP available 12 using ['2026-11-30 cc=0.05', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.00', '2026-11-08 cc=0.00']
+grid MGRS-42RVN available 13 using ['2026-11-30 cc=0.01', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.01', '2026-11-08 cc=0.01']
+grid MGRS-42RVP available 14 using ['2026-11-30 cc=0.01', '2026-11-28 cc=0.01', '2026-11-23 cc=0.01', '2026-11-10 cc=0.01', '2026-11-08 cc=0.01']
+grid MGRS-42RVQ available 14 using ['2026-11-30 cc=0.01', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.03', '2026-11-08 cc=0.00']
+grid MGRS-42RWN available 13 using ['2026-11-30 cc=0.00', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.01', '2026-11-08 cc=0.00']
+grid MGRS-42RWP available 13 using ['2026-11-30 cc=0.00', '2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-10 cc=0.01', '2026-11-08 cc=0.00']
+grid MGRS-42RWQ available 10 using ['2026-11-28 cc=0.00', '2026-11-23 cc=0.00', '2026-11-08 cc=0.00', '2026-11-03 cc=0.00', '2026-10-29 cc=0.00']
+grid MGRS-42RXN available 13 using ['2026-11-30 cc=0.12', '2026-11-25 cc=0.09', '2026-11-20 cc=0.12', '2026-11-17 cc=1.16', '2026-11-15 cc=1.33']
+grid MGRS-42RXP available 14 using ['2026-11-30 cc=0.00', '2026-11-25 cc=0.00', '2026-11-20 cc=0.00', '2026-11-17 cc=0.04', '2026-11-15 cc=0.00']
+grid MGRS-42RXQ available 12 using ['2026-11-30 cc=0.00', '2026-11-25 cc=0.00', '2026-11-20 cc=0.00', '2026-11-17 cc=0.00', '2026-11-15 cc=0.00']
+scenes used 85 gap fillers available 130
+block 1/66 (701,438) scenes=10 valid=1.000 t=36s
+block 2/66 (701,439) scenes=10 valid=1.000 t=70s
+block 3/66 (702,437) scenes=30 valid=1.000 t=136s
+block 4/66 (702,438) scenes=15 valid=1.000 t=179s
+block 5/66 (702,439) scenes=15 valid=1.000 t=220s
+  gap fill: 0 extra scenes, remaining gap 0.1403
+block 6/66 (702,440) scenes=20 valid=0.860 t=286s
+  gap fill: 0 extra scenes, remaining gap 0.0021
+block 7/66 (703,436) scenes=5 valid=0.998 t=340s
+block 8/66 (703,437) scenes=10 valid=1.000 t=371s
+block 9/66 (703,438) scenes=5 valid=1.000 t=397s
+block 10/66 (703,439) scenes=5 valid=1.000 t=420s
+block 11/66 (703,440) scenes=10 valid=1.000 t=446s
+block 12/66 (703,441) scenes=5 valid=1.000 t=466s
+block 13/66 (703,442) scenes=5 valid=1.000 t=486s
+block 14/66 (704,437) scenes=10 valid=1.000 t=517s
+block 15/66 (704,438) scenes=5 valid=1.000 t=544s
+block 16/66 (704,439) scenes=5 valid=1.000 t=569s
+block 17/66 (704,440) scenes=10 valid=1.000 t=599s
+block 18/66 (704,441) scenes=5 valid=1.000 t=623s
+block 19/66 (704,442) scenes=5 valid=1.000 t=646s
+block 20/66 (705,437) scenes=20 valid=1.000 t=690s
+block 21/66 (705,438) scenes=10 valid=1.000 t=720s
+block 22/66 (705,439) scenes=10 valid=1.000 t=748s
+block 23/66 (705,440) scenes=20 valid=1.000 t=791s
+block 24/66 (705,441) scenes=10 valid=1.000 t=818s
+block 25/66 (705,442) scenes=10 valid=1.000 t=846s
+block 26/66 (706,434) scenes=10 valid=1.000 t=878s
+block 27/66 (706,435) scenes=5 valid=1.000 t=904s
+block 28/66 (706,436) scenes=5 valid=1.000 t=930s
+block 29/66 (706,437) scenes=10 valid=1.000 t=963s
+block 30/66 (706,438) scenes=5 valid=1.000 t=992s
+block 31/66 (706,439) scenes=5 valid=1.000 t=1016s
+block 32/66 (706,440) scenes=10 valid=1.000 t=1046s
+block 33/66 (706,441) scenes=5 valid=1.000 t=1069s
+block 34/66 (706,442) scenes=5 valid=1.000 t=1095s
+block 35/66 (707,433) scenes=5 valid=1.000 t=1120s
+block 36/66 (707,434) scenes=10 valid=1.000 t=1151s
+block 37/66 (707,435) scenes=5 valid=1.000 t=1177s
+block 38/66 (707,436) scenes=5 valid=1.000 t=1202s
+block 39/66 (707,437) scenes=10 valid=1.000 t=1234s
+block 40/66 (707,438) scenes=5 valid=1.000 t=1262s
+block 41/66 (707,440) scenes=10 valid=1.000 t=1288s
+block 42/66 (707,441) scenes=5 valid=1.000 t=1311s
+block 43/66 (708,433) scenes=10 valid=1.000 t=1341s
+block 44/66 (708,434) scenes=20 valid=1.000 t=1388s
+block 45/66 (708,435) scenes=10 valid=1.000 t=1418s
+block 46/66 (708,436) scenes=10 valid=1.000 t=1450s
+block 47/66 (708,437) scenes=20 valid=1.000 t=1498s
+block 48/66 (708,438) scenes=10 valid=1.000 t=1533s
+block 49/66 (709,434) scenes=10 valid=1.000 t=1564s
+block 50/66 (709,435) scenes=5 valid=1.000 t=1590s
+block 51/66 (709,436) scenes=5 valid=1.000 t=1615s
+block 52/66 (709,437) scenes=10 valid=1.000 t=1646s
+block 53/66 (709,438) scenes=5 valid=1.000 t=1676s
+block 54/66 (709,439) scenes=5 valid=1.000 t=1702s
+block 55/66 (710,434) scenes=10 valid=1.000 t=1734s
+block 56/66 (710,435) scenes=5 valid=1.000 t=1759s
+block 57/66 (710,436) scenes=5 valid=1.000 t=1785s
+block 58/66 (710,437) scenes=10 valid=1.000 t=1817s
   gap fill: 0 extra scenes, remaining gap 0.0233
-block 12/17 (710,438) scenes=5 valid=0.977 t=743s
-block 13/17 (711,436) scenes=10 valid=1.000 t=778s
-block 14/17 (711,437) scenes=20 valid=1.000 t=829s
+block 59/66 (710,438) scenes=5 valid=0.977 t=1887s
+block 60/66 (711,434) scenes=20 valid=1.000 t=1934s
+block 61/66 (711,435) scenes=15 valid=1.000 t=1969s
+block 62/66 (711,436) scenes=10 valid=1.000 t=2001s
+block 63/66 (711,437) scenes=20 valid=1.000 t=2045s
   gap fill: 0 extra scenes, remaining gap 0.0522
-block 15/17 (711,438) scenes=10 valid=0.948 t=970s
-block 16/17 (712,436) scenes=5 valid=1.000 t=995s
-block 17/17 (712,437) scenes=10 valid=1.000 t=1027s
-stretch lo [30, 42, 12] hi 255 gamma 0.85 sat 1.18
-pack p10_707_436.bin 34 tiles 0.55 MB
-pack p10_707_437.bin 16 tiles 0.29 MB
-pack p10_708_436.bin 220 tiles 3.47 MB
-pack p10_708_437.bin 327 tiles 4.85 MB
-pack p10_708_438.bin 212 tiles 3.44 MB
-pack p10_709_436.bin 86 tiles 1.28 MB
-pack p10_709_437.bin 341 tiles 5.19 MB
-pack p10_709_438.bin 339 tiles 5.5 MB
-pack p10_709_439.bin 80 tiles 1.44 MB
-pack p10_710_436.bin 178 tiles 2.92 MB
-pack p10_710_437.bin 341 tiles 5.45 MB
-pack p10_710_438.bin 153 tiles 2.73 MB
-pack p10_711_436.bin 296 tiles 4.37 MB
-pack p10_711_437.bin 338 tiles 5.05 MB
-pack p10_711_438.bin 30 tiles 0.45 MB
-pack p10_712_436.bin 8 tiles 0.13 MB
-pack p10_712_437.bin 28 tiles 0.42 MB
-DONE total 47.6 MB 3036 tiles time 1115 s
+block 64/66 (711,438) scenes=10 valid=0.948 t=2101s
+block 65/66 (712,436) scenes=5 valid=1.000 t=2125s
+block 66/66 (712,437) scenes=10 valid=1.000 t=2154s
+stretch lo [14, 22, 13] hi 255 gamma 0.85 sat 1.18
+pack p10_701_438.bin 60 tiles 0.62 MB
+pack p10_701_439.bin 29 tiles 0.08 MB
+pack p10_702_437.bin 40 tiles 0.49 MB
+pack p10_702_438.bin 267 tiles 4.3 MB
+pack p10_702_439.bin 130 tiles 0.79 MB
+pack p10_702_440.bin 6 tiles 0.0 MB
+pack p10_703_436.bin 104 tiles 1.34 MB
+pack p10_703_437.bin 288 tiles 4.07 MB
+pack p10_703_438.bin 313 tiles 5.34 MB
+pack p10_703_439.bin 341 tiles 2.02 MB
+pack p10_703_440.bin 283 tiles 1.1 MB
+pack p10_703_441.bin 178 tiles 0.52 MB
+pack p10_703_442.bin 12 tiles 0.01 MB
+pack p10_704_437.bin 6 tiles 0.08 MB
+pack p10_704_438.bin 195 tiles 2.78 MB
+pack p10_704_439.bin 341 tiles 4.59 MB
+pack p10_704_440.bin 341 tiles 3.78 MB
+pack p10_704_441.bin 341 tiles 2.17 MB
+pack p10_704_442.bin 138 tiles 0.28 MB
+pack p10_705_437.bin 228 tiles 2.49 MB
+pack p10_705_438.bin 341 tiles 4.05 MB
+pack p10_705_439.bin 341 tiles 4.29 MB
+pack p10_705_440.bin 341 tiles 3.75 MB
+pack p10_705_441.bin 341 tiles 1.7 MB
+pack p10_705_442.bin 164 tiles 0.48 MB
+pack p10_706_434.bin 46 tiles 0.6 MB
+pack p10_706_435.bin 111 tiles 1.4 MB
+pack p10_706_436.bin 154 tiles 1.89 MB
+pack p10_706_437.bin 296 tiles 4.53 MB
+pack p10_706_438.bin 229 tiles 3.12 MB
+pack p10_706_439.bin 200 tiles 2.57 MB
+pack p10_706_440.bin 303 tiles 3.28 MB
+pack p10_706_441.bin 333 tiles 1.59 MB
+pack p10_706_442.bin 26 tiles 0.14 MB
+pack p10_707_433.bin 5 tiles 0.08 MB
+pack p10_707_434.bin 215 tiles 2.98 MB
+pack p10_707_435.bin 341 tiles 4.49 MB
+pack p10_707_436.bin 277 tiles 3.54 MB
+pack p10_707_437.bin 165 tiles 2.21 MB
+pack p10_707_438.bin 92 tiles 1.27 MB
+pack p10_707_440.bin 108 tiles 0.48 MB
+pack p10_707_441.bin 228 tiles 0.96 MB
+pack p10_708_433.bin 6 tiles 0.08 MB
+pack p10_708_434.bin 216 tiles 2.53 MB
+pack p10_708_435.bin 341 tiles 4.51 MB
+pack p10_708_436.bin 341 tiles 4.67 MB
+pack p10_708_437.bin 327 tiles 4.42 MB
+pack p10_708_438.bin 212 tiles 3.15 MB
+pack p10_709_434.bin 117 tiles 1.54 MB
+pack p10_709_435.bin 341 tiles 4.89 MB
+pack p10_709_436.bin 341 tiles 4.55 MB
+pack p10_709_437.bin 341 tiles 4.75 MB
+pack p10_709_438.bin 339 tiles 5.05 MB
+pack p10_709_439.bin 80 tiles 1.33 MB
+pack p10_710_434.bin 112 tiles 1.65 MB
+pack p10_710_435.bin 341 tiles 4.87 MB
+pack p10_710_436.bin 341 tiles 4.84 MB
+pack p10_710_437.bin 341 tiles 5.02 MB
+pack p10_710_438.bin 153 tiles 2.53 MB
+pack p10_711_434.bin 38 tiles 0.4 MB
+pack p10_711_435.bin 170 tiles 2.12 MB
+pack p10_711_436.bin 314 tiles 4.28 MB
+pack p10_711_437.bin 338 tiles 4.67 MB
+pack p10_711_438.bin 30 tiles 0.41 MB
+pack p10_712_436.bin 8 tiles 0.12 MB
+pack p10_712_437.bin 28 tiles 0.39 MB
+DONE total 159.4 MB 13545 tiles time 2428 s
