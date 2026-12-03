@@ -1,0 +1,34 @@
+name: Build satellite map
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['map-build/**']
+permissions:
+  contents: write
+concurrency:
+  group: build-map
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install rasterio pystac-client shapely pillow numpy
+      - name: Build tiles
+        run: |
+          rm -rf tiles
+          python map-build/build.py tiles
+      - name: Save to repo
+        if: always()
+        run: |
+          git config user.name "savak-map-bot"
+          git config user.email "savak-map-bot@users.noreply.github.com"
+          git add -A tiles
+          git commit -m "Satellite map tiles (Sentinel-2) for Mirpur Khas + Umerkot" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
