@@ -431,6 +431,7 @@ function mapMount(){const slot=document.getElementById('mapslot');if(!slot)retur
  slot.innerHTML='';slot.appendChild(MAP.el);
  const note=document.createElement('div');note.className='mapnote';
  note.innerHTML=`${ico('info')}<span>Long-press the map to drop a corner. Drag a numbered pin to move it. Imagery: Sentinel-2, ${fmtMonth(MAP.man.imagery_from)} to ${fmtMonth(MAP.man.imagery_to)}. <a href="#" data-mapmenu style="color:var(--g);font-weight:600">Map options</a></span>`;
+ if(MAP.newer){const u=document.createElement('div');u.className='mapget';u.innerHTML=`${chip('layers','teal')}<div><b>New map available</b>${esc(MAP.newer.name)}, about ${Math.round(MAP.newer.total_bytes/1048576)} MB. Update on wifi.</div><button class="btn alt" data-mapdl>Update</button>`;slot.appendChild(u)}
  slot.appendChild(note);
  MAP.cv=MAP.el.querySelector('canvas');MAP.ctx=MAP.cv.getContext('2d');
  if(MAP.lastPlot!==cur){MAP.lastPlot=cur;mapFit()}
@@ -539,7 +540,7 @@ async function mapDownload(){if(!mdb){alert('This phone cannot store the map her
      await mput('packs',p.file,new Blob(parts));have[p.file]=man.version;await mput('meta','have',have);ok=true}
     catch(e){if(/space|quota|full/i.test(e.message||String(e)))throw new Error('The phone storage is full. Free some space and tap Download again to resume.');if(attempt===2)throw new Error('The connection dropped. Tap Download again to resume where it stopped.')}}}
   if(MAP.stop){modal.classList.remove('show');toast('Stopped. Tap Download to resume.',4000);return}
-  await mput('meta','manifest',man);MAP.man=man;MAP.files=new Set(man.packs.map(p=>p.file));MAP.ready=true;MAP.packs.clear();MAP.missing.clear();MAP.bmp.forEach(b=>b.close&&b.close());MAP.bmp.clear();MAP.lastPlot=-1;
+  await mput('meta','manifest',man);MAP.man=man;MAP.files=new Set(man.packs.map(p=>p.file));MAP.ready=true;MAP.newer=null;MAP.packs.clear();MAP.missing.clear();MAP.bmp.forEach(b=>b.close&&b.close());MAP.bmp.clear();MAP.lastPlot=-1;
   modal.classList.remove('show');render();document.getElementById('s-gps').scrollIntoView();toast('Satellite map saved on this phone',4000)}
  catch(e){modal.classList.remove('show');alert(e.message||String(e))}}
 document.getElementById('mapDlStop').onclick=()=>{MAP.stop=true;document.getElementById('mapDlTxt').textContent='Stopping…'};
@@ -548,7 +549,7 @@ async function mapMenu(){const sz=MAP.man?(MAP.man.total_bytes/1048576).toFixed(
   try{const man=await mapFetchManifest();if(man.version===MAP.man.version){toast('The map is up to date');return}await mapDownload()}catch(e){alert(e.message)}return}
  if(await ask('Remove the satellite map?','This frees the space on the phone. Farmer forms are not affected. You can download it again on wifi.','Remove map')){await mclear();MAP.ready=false;MAP.man=null;MAP.files.clear();MAP.packs.clear();MAP.bmp.clear();mapWatch(false);MAP.el=null;MAP.lastPlot=-1;render();toast('Satellite map removed')}}
 app.addEventListener('click',e=>{const t=e.target.closest('[data-mapdl],[data-mapmenu]');if(!t)return;e.preventDefault();if(t.dataset.mapdl!==undefined)mapDownload();else mapMenu()});
-(async()=>{try{if(navigator.onLine&&location.protocol==='https:'){const m=await mapFetchManifest();MAP.size=Math.round(m.total_bytes/1048576);MAP.area=m.name;if(!MAP.ready){const s=document.querySelector('.mapget b');if(s)mapMount()}}}catch(e){}})();
+(async()=>{try{if(navigator.onLine&&location.protocol==='https:'){const m=await mapFetchManifest();MAP.size=Math.round(m.total_bytes/1048576);MAP.area=m.name;if(MAP.ready===false||!MAP.man){await new Promise(r=>setTimeout(r,1500))}if(MAP.man&&MAP.man.version!==m.version)MAP.newer=m;mapMount()}}catch(e){}})();
 
 /* ---------- ZIP writer (stored, no compression) ---------- */
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
