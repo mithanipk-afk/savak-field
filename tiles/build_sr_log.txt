@@ -1,3 +1,67 @@
 area Mirpur Khas district blocks 63 z16 tiles 10996
-model load failed https://huggingface.co/tacofoundation/sen2sr/resolve/main/SEN2SRLite/NonReference_RGBN_x4/mlm.json RuntimeError("Failed to load Python module from model_sr: No module named 'matplotlib'")
-model load failed https://huggingface.co/tacofoundation/SEN2SR/resolve/main/SEN2SRLite/NonReference_RGBN_x4/mlm.json RuntimeError("Failed to load Python module from model_sr: No module named 'matplotlib'")
+model loaded from https://huggingface.co/tacofoundation/sen2sr/resolve/main/SEN2SRLite/NonReference_RGBN_x4/mlm.json
+candidate scenes 51 ['S2A_42RVN_20261130_0_L2A', 'S2A_42RVP_20261130_0_L2A', 'S2A_42RWP_20261130_1_L2A', 'S2C_42RVN_20261128_0_L2A', 'S2C_42RVP_20261128_0_L2A', 'S2C_42RWP_20261128_0_L2A', 'S2B_42RVP_20261123_0_L2A', 'S2B_42RWP_20261123_0_L2A']
+block 1/63 (2831,1745) tiles=50 0.4MB nodata=0.000 t=14s
+block 2/63 (2831,1746) tiles=11 0.1MB nodata=0.000 t=25s
+block 3/63 (2831,1747) tiles=27 0.2MB nodata=0.000 t=37s
+block 4/63 (2831,1748) tiles=43 0.3MB nodata=0.000 t=49s
+block 5/63 (2832,1745) tiles=226 1.6MB nodata=0.000 t=62s
+block 6/63 (2832,1746) tiles=308 2.2MB nodata=0.000 t=76s
+block 7/63 (2832,1747) tiles=314 2.4MB nodata=0.000 t=90s
+block 8/63 (2832,1748) tiles=313 2.2MB nodata=0.000 t=104s
+block 9/63 (2832,1749) tiles=163 1.2MB nodata=0.000 t=117s
+block 10/63 (2832,1750) tiles=125 0.9MB nodata=0.000 t=129s
+block 11/63 (2832,1751) tiles=73 0.5MB nodata=0.000 t=143s
+block 12/63 (2832,1752) tiles=64 0.5MB nodata=0.000 t=154s
+block 13/63 (2832,1753) tiles=9 0.1MB nodata=0.000 t=165s
+block 14/63 (2833,1745) tiles=160 1.2MB nodata=0.000 t=178s
+block 15/63 (2833,1746) tiles=320 2.2MB nodata=0.000 t=193s
+block 16/63 (2833,1747) tiles=320 2.9MB nodata=0.000 t=207s
+block 17/63 (2833,1748) tiles=320 2.2MB nodata=0.000 t=221s
+block 18/63 (2833,1749) tiles=320 2.3MB nodata=0.000 t=235s
+block 19/63 (2833,1750) tiles=320 2.4MB nodata=0.000 t=250s
+block 20/63 (2833,1751) tiles=320 2.0MB nodata=0.000 t=264s
+block 21/63 (2833,1752) tiles=320 2.2MB nodata=0.000 t=278s
+block 22/63 (2833,1753) tiles=216 1.5MB nodata=0.000 t=291s
+block 23/63 (2834,1745) tiles=76 0.6MB nodata=0.000 t=305s
+block 24/63 (2834,1746) tiles=312 2.0MB nodata=0.000 t=319s
+block 25/63 (2834,1747) tiles=320 2.0MB nodata=0.000 t=333s
+block 26/63 (2834,1748) tiles=320 2.0MB nodata=0.000 t=347s
+block 27/63 (2834,1749) tiles=320 2.0MB nodata=0.000 t=362s
+block 28/63 (2834,1750) tiles=320 2.1MB nodata=0.000 t=376s
+block 29/63 (2834,1751) tiles=320 2.0MB nodata=0.000 t=391s
+block 30/63 (2834,1752) tiles=320 2.1MB nodata=0.000 t=406s
+block 31/63 (2834,1753) tiles=319 2.3MB nodata=0.000 t=420s
+block 32/63 (2834,1754) tiles=167 1.2MB nodata=0.000 t=433s
+block 33/63 (2834,1755) tiles=4 0.0MB nodata=0.000 t=445s
+block 34/63 (2835,1746) tiles=39 0.3MB nodata=0.000 t=456s
+block 35/63 (2835,1747) tiles=96 0.6MB nodata=0.000 t=467s
+block 36/63 (2835,1748) tiles=113 0.7MB nodata=0.000 t=479s
+block 37/63 (2835,1749) tiles=290 1.8MB nodata=0.000 t=493s
+block 38/63 (2835,1750) tiles=320 2.2MB nodata=0.000 t=507s
+block 39/63 (2835,1751) tiles=320 2.1MB nodata=0.000 t=522s
+block 40/63 (2835,1752) tiles=320 2.2MB nodata=0.000 t=536s
+block 41/63 (2835,1753) tiles=320 2.2MB nodata=0.000 t=550s
+block 42/63 (2835,1754) tiles=320 2.3MB nodata=0.000 t=564s
+block 43/63 (2835,1755) tiles=65 0.4MB nodata=0.000 t=575s
+block 44/63 (2836,1749) tiles=67 0.5MB nodata=0.000 t=587s
+block 45/63 (2836,1750) tiles=298 2.2MB nodata=0.000 t=601s
+block 46/63 (2836,1751) tiles=320 2.1MB nodata=0.000 t=615s
+block 47/63 (2836,1752) tiles=320 2.1MB nodata=0.000 t=629s
+block 48/63 (2836,1753) tiles=320 2.1MB nodata=0.000 t=644s
+block 49/63 (2836,1754) tiles=320 2.2MB nodata=0.000 t=659s
+block 50/63 (2836,1755) tiles=245 1.7MB nodata=0.000 t=673s
+block 51/63 (2836,1756) tiles=144 1.0MB nodata=0.000 t=685s
+block 52/63 (2836,1757) tiles=4 0.0MB nodata=0.000 t=697s
+block 53/63 (2837,1750) tiles=80 0.6MB nodata=0.000 t=709s
+block 54/63 (2837,1751) tiles=314 1.9MB nodata=0.000 t=723s
+block 55/63 (2837,1752) tiles=270 1.7MB nodata=0.000 t=736s
+block 56/63 (2837,1753) tiles=306 2.0MB nodata=0.000 t=751s
+block 57/63 (2837,1754) tiles=320 2.1MB nodata=0.000 t=765s
+block 58/63 (2837,1755) tiles=320 2.3MB nodata=0.000 t=780s
+block 59/63 (2837,1756) tiles=316 2.4MB nodata=0.000 t=794s
+block 60/63 (2837,1757) tiles=24 0.2MB nodata=0.000 t=805s
+block 61/63 (2838,1754) tiles=101 0.7MB nodata=0.000 t=817s
+block 62/63 (2838,1755) tiles=256 1.9MB nodata=0.000 t=831s
+block 63/63 (2838,1756) tiles=134 1.2MB nodata=0.000 t=843s
+DONE sharp packs 63 MB 95.2 total MB 254.6 time 843 s
