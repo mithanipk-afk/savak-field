@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="theme-color" content="#0B3D2B">
+<title>Savak Field Form</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--deep:#0B3D2B;--g:#15803D;--gl:#e7f5ec;--gold:#F2B630;--cream:#F4F1E8;--ink:#14201a;--mute:#5f6b64;--line:#dfe3df;--red:#b42318}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",Arial,sans-serif}
+header{background:var(--deep);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:20;border-bottom:4px solid var(--gold)}
+header .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+header h1{margin:0;font-size:20px;letter-spacing:.3px}header h1 b{color:var(--gold)}
+header small{font-size:12.5px;opacity:.85}
+.bar{height:6px;background:rgba(255,255,255,.22);border-radius:6px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:73px;z-index:19}
+nav a{flex:0 0 auto;font-size:14px;font-weight:600;color:var(--deep);text-decoration:none;padding:7px 12px;border-radius:999px;background:var(--gl)}
+main{max-width:720px;margin:0 auto;padding:12px 12px 120px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);scroll-margin-top:130px}
+.card h2{margin:0 0 4px;font-size:19px;color:var(--deep)}
+.card .lead{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.card h3{margin:18px 0 10px;font-size:13.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.f{margin-bottom:14px}
+.f>label,.f>.t{display:block;font-weight:600;margin-bottom:6px;font-size:16px}
+.num{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;background:var(--gl);color:var(--g);border-radius:7px;font-size:13px;font-weight:700;margin-right:6px}
+.sub{margin-top:8px}
+.f small{display:block;color:var(--mute);font-size:13.5px;margin:-3px 0 6px}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:inherit;padding:12px 13px;border:2px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);min-height:50px}
+input:focus,textarea:focus{outline:none;border-color:var(--g)}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{font:inherit;font-size:15.5px;padding:10px 14px;min-height:46px;border:2px solid var(--line);background:#fff;border-radius:999px;color:var(--ink)}
+.chips button.on{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+.chips button.na{color:var(--mute)}.chips button.na.on{background:#6b7280;border-color:#6b7280;color:#fff}
+.tick{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:16px;user-select:none}
+.tick .box{flex:0 0 28px;height:28px;border:2px solid #9ca3af;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+.tick.on{border-color:var(--g);background:#f1faf4}.tick.on .box{background:var(--g);border-color:var(--g)}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:4px 0 12px;padding-bottom:3px}
+.tabs button{font:inherit;font-size:15.5px;font-weight:600;padding:10px 16px;min-height:46px;border-radius:11px;border:2px solid var(--line);background:#fff;white-space:nowrap;color:var(--ink)}
+.tabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tabs button.add{border-style:dashed;color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;font-size:16px;padding:12px 16px;min-height:50px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}
+.btn.alt{background:var(--deep)}.btn.ghost{background:#fff;color:var(--g);border:2px solid var(--g)}.btn.warn{background:#fff;color:var(--red);border:2px solid #f5c2bd}
+.btn.wide{width:100%}
+.link{font:inherit;font-size:14.5px;color:var(--red);background:none;border:0;padding:6px 0;text-decoration:underline}
+.pgrp{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:12px}
+.pgrp .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.pgrp .hd b{font-size:16px}.pgrp .hd span{font-size:13px;color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eef0ee}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .vid{display:flex;align-items:center;justify-content:center;height:100%;font-size:13px;font-weight:600;color:var(--deep);text-align:center;padding:4px}
+.th button{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:16px;line-height:28px;padding:0}
+.addph{display:flex;gap:7px;margin-top:9px}
+.addph label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;min-height:48px;border-radius:11px;background:var(--gl);color:var(--deep);border:2px solid #cfe8d8;cursor:pointer}
+.addph label.cam{background:var(--g);color:#fff;border-color:var(--g)}
+.gpsbox{background:#f7f9f7;border:1px solid var(--line);border-radius:13px;padding:12px}
+.corners{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.corners td,.corners th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left}
+.corners th{font-size:12.5px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.corners button{font:inherit;font-size:14px;border:0;background:none;color:var(--red);padding:4px 6px}
+.corners button.up{color:var(--deep)}
+.acc{font-weight:700}.acc.g{color:var(--g)}.acc.a{color:#b45309}.acc.r{color:var(--red)}
+svg.map{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:11px;margin-top:6px}
+.area{display:flex;gap:10px;margin-top:8px}
+.area div{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.area b{display:block;font-size:20px;color:var(--deep)}.area span{font-size:12.5px;color:var(--mute)}
+.warnbox{background:#fff7e6;border:1px solid #f6d58b;color:#7a4b00;border-radius:11px;padding:9px 11px;font-size:14.5px;margin-top:8px}
+.note{background:#fff7e6;border:1px solid #f6d58b;color:#7a4b00;border-radius:13px;padding:11px 13px;font-size:15px;margin-bottom:14px}
+.manual{display:flex;gap:7px;margin-top:9px}.manual input{flex:1;min-height:48px}
+.sig{border:2px dashed #9ca3af;border-radius:11px;background:#fafafa;width:100%;height:160px;touch-action:none;display:block}
+.sigrow{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.dl{display:grid;gap:9px}
+.dl .btn{justify-content:flex-start;text-align:left}
+.dl .btn small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.dl .btn .ic{font-size:22px;width:30px}
+.done{font-size:12.5px;background:var(--gold);color:var(--deep);border-radius:999px;padding:2px 8px;margin-left:auto;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(11,61,43,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 6px;font-size:19px;color:var(--deep)}
+.gpsread{font-size:15.5px;background:#f7f9f7;border-radius:12px;padding:12px;margin:10px 0;line-height:1.6}
+.big{font-size:30px;font-weight:800}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14201a;color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;z-index:60;max-width:90%;text-align:center;pointer-events:none}
+.toast.show{opacity:1}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.75);display:none;align-items:center;justify-content:center;z-index:70;font-weight:700;color:var(--deep);font-size:18px}
+.busy.show{display:flex}
+.env{font-size:13px;color:var(--mute);line-height:1.6}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:6px 0 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="row"><h1><b>SAVAK</b> Field Form</h1><small id="saved">Saved on this phone</small></div>
+ <div class="bar"><i id="prog"></i></div>
+</header>
+<nav>
+ <a href="#s-farmer">Farmer</a><a href="#s-gps">GPS boundary</a><a href="#s-checks">Land checks</a><a href="#s-photos">Photos</a><a href="#s-docs">Documents</a><a href="#s-decision">Decision</a><a href="#s-download">Download</a>
+</nav>
+<main id="app"></main>
+<div class="modal" id="gpsModal"><div class="sheet">
+ <h3 id="gpsTitle">Add corner</h3>
+ <div style="font-size:14.5px;color:var(--mute)">Stand on the corner of the plot, under open sky. Wait until accuracy is 5 m or better, then save.</div>
+ <div class="gpsread" id="gpsRead">Searching for satellites…</div>
+ <div class="row2"><button class="btn warn" id="gpsCancel">Cancel</button><button class="btn" id="gpsSave" disabled>Save corner</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="busy" id="busy">Working…</div>
+<script>
+const YN=['Yes','No'];
+const CHECKS=[
+ {s:'Land'},
+ {k:'crop',l:'Current crop on the land',t:'text'},
+ {s:'Soil'},
+ {k:'stype',l:'Soil type',o:['Silt loam','Silty clay','Loam','Sandy clay','Sandy clay loam']},
+ {k:'scol',l:'Soil colour',o:['Dark brown or black','Brown','Pale brown','Light grey','Grey to reddish-brown','Reddish-brown']},
+ {k:'smoist',l:'Soil moisture',o:['Dry (0%)','Moderate (<30%)','Wet (>30%)']},
+ {k:'ssal',l:'Soil salinity',o:['Low (<2 dS/m)','Moderate (4–8 dS/m)','High (>8 dS/m)']},
+ {k:'ph',l:'Soil pH',t:'num',h:'Number, 0–14'},
+ {s:'Water'},
+ {k:'wph',l:'Water pH',t:'num',h:'Number, 0–14'},
+ {k:'wsrc',l:'Water source',o:['Canal','Tube well']},
+ {k:'wavail',l:'How often is water available for irrigation?',o:['Available all the time','Once a week','Once in 2 weeks','Once a month','Unreliable','Other'],other:'wavail_other'},
+ {k:'wdist',l:'Distance from water source',t:'num',h:'Write the number, then pick the unit the farmer used',unit:'wdunit',units:['Feet','Metres','Karam','Kilometres','Other']},
+ {k:'pump',l:'Pump available? If yes, which',o:['No','Irrigation','Drainage','Ground pump']},
+ {k:'wlog',l:'Waterlogging risk',o:YN},
+ {k:'drain',l:'Drainage',o:['Poor','Good','Excellent']},
+ {s:'Vegetation and risk'},
+ {k:'trees',l:'Existing boundary trees: species and number',t:'text',h:'e.g. Neem 12, Kikar 5'},
+ {k:'graze',l:'Controlled grazing?',o:YN},
+ {k:'flood',l:'Flood risk',o:['Low','Medium','High']},
+ {k:'pest',l:'Pest attack history?',o:YN}];
+let qn=0;CHECKS.forEach(q=>{if(q.k)q.n=++qn});
+const PHOTO_CATS=[
+ {k:'head',l:'Headshot of farmer',f:'Headshot',max:4},
+ {k:'field',l:'Farmer at the field',f:'Farmer at Field',max:4},
+ {k:'soil',l:'Soil photo',f:'Soil',max:4},
+ {k:'crop',l:'Current crops photo',f:'Current Crops',max:4},
+ {k:'docs',l:'Documents (only with permission)',f:'Documents',max:4},
+ {k:'video',l:'Farmer video (10–15 seconds, optional)',f:'Farmer Video',max:2,video:true}];
+const DOCS=['Form VII','Other property document','Farmer onboarding form completed'];
+const DECISION=['Approved for Mango','Conditionally approved for Mango','Approved for Chikoo','Conditionally approved for Chikoo','Conditionally disapproved','Disapproved'];
+const FULL_MAX=2560, FULL_Q=0.9, SMALL_MAX=1200, SMALL_Q=0.75;
+/* ---------- storage (IndexedDB, falls back to memory) ---------- */
+let db=null; const MEM=new Map();
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('savak_field_form_v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})}
+function dbPut(k,v){if(!db){MEM.set(k,v);return Promise.resolve(false)}return new Promise(res=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>{MEM.set(k,v);res(false)}}catch(e){MEM.set(k,v);res(false)}})}
+function dbGet(k){if(!db)return Promise.resolve(MEM.get(k));return new Promise(res=>{try{const r=db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(MEM.get(k))}catch(e){res(MEM.get(k))}})}
+function dbDel(k){MEM.delete(k);if(!db)return Promise.resolve();return new Promise(res=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* ---------- state ---------- */
+let S, cur=0; const MEDIA=new Map(), URLS=new Map();
+function blankPlot(){return {corners:[]}}
+function blank(){return {v:2,farmer:'',village:'',date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),fo:lsGet('savak_fo')||'',total:'',c:{},plots:[blankPlot()],media:{head:[],field:[],soil:[],crop:[],docs:[],video:[]},docs:{},decision:'',notes:'',dl:{}}}
+let saveT=null;
+function save(){if(S.fo)lsSet('savak_fo',S.fo);clearTimeout(saveT);saveT=setTimeout(async()=>{const ok=await dbPut('state',JSON.parse(JSON.stringify(S)));document.getElementById('saved').textContent=ok?'Saved on this phone':'Not saved: keep this page open';},250);progress()}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m,ms=2800){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),ms)}
+function busy(on,msg){const b=document.getElementById('busy');b.textContent=msg||'Working…';b.classList.toggle('show',!!on)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+
+/* ---------- render ---------- */
+/* ---------- render ---------- */
+function inp(bind,val,ph='',mode=''){return `<input type="text" ${mode?`inputmode="${mode}"`:''} value="${esc(val)}" data-bind="${bind}" placeholder="${esc(ph)}">`}
+function chipsH(bind,opts,val,na=true){return `<div class="chips" data-chips="${bind}">${opts.map(o=>`<button type="button" class="${val===o?'on':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}${na?`<button type="button" class="na ${val==='NA'?'on':''}" data-v="NA">NA</button>`:''}</div>`}
+function thumbs(ids,where){return ids.map((id,i)=>{const m=MEDIA.get(id);if(!m)return '';const inner=m.kind==='video'?`<div class="vid">▶ Video ${i+1}<br>${(m.size/1048576).toFixed(1)} MB</div>`:`<img src="${URLS.get(id)||''}" alt="">`;return `<div class="th">${inner}<button type="button" data-rm="${where}|${id}" aria-label="Remove">×</button></div>`}).join('')}
+function photoGroup(cat,ids){const full=ids.length>=cat.max;const acc=cat.video?'video/*':'image/*';
+ return `<div class="pgrp"><div class="hd"><b>${cat.l}</b><span>${ids.length} of ${cat.max}</span></div>${ids.length?`<div class="thumbs">${thumbs(ids,cat.k)}</div>`:''}
+ ${full?'':`<div class="addph"><label class="cam">${cat.video?'🎥 Record':'📷 Camera'}<input type="file" accept="${acc}" capture="environment" hidden data-add="${cat.k}"></label><label>Upload<input type="file" accept="${acc}" ${cat.video?'':'multiple'} hidden data-add="${cat.k}"></label></div>`}</div>`}
+function render(){
+ const p=S.plots[cur]||S.plots[0],c=S.c;
+ const checks=CHECKS.map(q=>{if(q.s)return `<h3>${q.s}</h3>`;
+  let h=`<div class="f"><div class="t"><span class="num">${q.n}</span>${q.l}</div>${q.h?`<small>${q.h}</small>`:''}`;
+  if(q.o){h+=chipsH('c.'+q.k,q.o,c[q.k]);if(q.other)h+=`<div class="sub">${inp('c.'+q.other,c[q.other],'If Other, describe')}</div>`}
+  else{h+=inp('c.'+q.k,c[q.k],q.t==='num'?'Number or NA':'',q.t==='num'?'decimal':'');if(q.unit)h+=`<div class="sub">${chipsH('c.'+q.unit,q.units,c[q.unit],false)}</div>`}
+  return h+'</div>'}).join('');
+ const dlBtn=(k,ic,t,sub)=>`<button class="btn ${k==='all'?'':'ghost'}" data-dl="${k}"><span class="ic">${ic}</span><span>${t}<small>${sub}</small></span>${S.dl[k]?'<span class="done">Done</span>':''}</button>`;
+ document.getElementById('app').innerHTML=`
+ <div class="note">Check the land yourself; do not copy the farmer's answers from the app. Tap <b>NA</b> if a check could not be done, and say why in the notes.</div>
+ <div class="card" id="s-farmer"><h2>👤 Farmer</h2>
+  <div class="f"><label>Farmer name</label>${inp('farmer',S.farmer)}</div>
+  <div class="f"><label>Village / UC</label>${inp('village',S.village)}</div>
+  <div class="f"><label>Date of visit</label><input type="date" value="${esc(S.date)}" data-bind="date"></div>
+  <div class="f"><label>Total area for Savak (acres)</label>${inp('total',S.total,'','decimal')}</div>
+  <div class="f"><label>Field officer</label>${inp('fo',S.fo)}</div>
+ </div>
+ <div class="card" id="s-gps"><h2>📍 GPS boundary</h2><p class="lead">Walk the boundary and tap the button at each corner, in order. A triangle needs 3 corners, most plots 4 or more.</p>
+  ${S.plots.length>1||p.corners.length?`<div class="tabs">${S.plots.map((_,i)=>`<button type="button" class="${i===cur?'on':''}" data-go="${i}">Plot ${i+1}</button>`).join('')}${S.plots.length<5?`<button type="button" class="add" data-addplot>+ Another plot</button>`:''}</div>`:''}
+  <div class="gpsbox">
+   ${p.corners.length?`<table class="corners"><tr><th>#</th><th>Latitude, longitude</th><th>±m</th><th></th></tr>${p.corners.map((k,i)=>`<tr><td>${i+1}</td><td>${k.lat.toFixed(6)}, ${k.lon.toFixed(6)}</td><td>${k.acc!=null?`<span class="acc ${accCls(k.acc)}">${Math.round(k.acc)}</span>`:'typed'}</td><td style="white-space:nowrap">${i?`<button class="up" data-up="${i}" aria-label="Move up">↑</button>`:''}<button data-delc="${i}">Delete</button></td></tr>`).join('')}</table>`:''}
+   ${mapSVG(p.corners)}
+   ${areaBox(p.corners)}
+   <button class="btn wide" style="margin-top:10px" data-gps>📍 Add corner ${p.corners.length+1} with GPS</button>
+   <div class="manual"><input type="text" id="manualc" placeholder="Or type: 24.882826, 67.031701" inputmode="decimal"><button class="btn alt" data-manual>Add</button></div>
+  </div>
+  ${S.plots.length>1?`<button type="button" class="link" data-rmplot>Remove Plot ${cur+1}</button>`:''}
+ </div>
+ <div class="card" id="s-checks"><h2>🌱 Land checks</h2>${checks}</div>
+ <div class="card" id="s-photos"><h2>📷 Photos and video</h2><p class="lead">Tap Camera to take a photo now. Up to 4 of each.</p>
+  ${PHOTO_CATS.map(k=>photoGroup(k,S.media[k.k])).join('')}
+ </div>
+ <div class="card" id="s-docs"><h2>📄 Documents collected</h2>${DOCS.map((o,i)=>`<div class="tick ${S.docs[i]?'on':''}" data-tick="${i}"><span class="box">${S.docs[i]?'✓':''}</span><span>${esc(o)}</span></div>`).join('')}</div>
+ <div class="card" id="s-decision"><h2>✅ Agronomist decision</h2>${chipsH('decision',DECISION,S.decision,false)}
+  <div class="f" style="margin-top:14px"><label>Notes / recommendation</label><textarea data-bind="notes">${esc(S.notes)}</textarea></div></div>
+ <div class="card" id="s-download"><h2>⬇️ Download</h2><p class="lead">Files go to this phone's Downloads folder. Download everything before starting the next farmer.</p>
+  <div class="dl">
+   ${dlBtn('all','📦','Download all','Word report, KML, photos and video in one folder (zip)')}
+   ${dlBtn('form','📄','Download form','Word report with photos (.docx)')}
+   ${dlBtn('media','🖼️','Download photos and media','Full quality, labelled, in one folder (zip)')}
+   ${dlBtn('kml','🗺️','Download KML','Plot boundary for Google Earth and the dashboard')}
+  </div>
+  <button class="btn warn wide" style="margin-top:14px" data-new>Start next farmer</button>
+  <div class="env" id="env" style="margin-top:12px"></div>
+ </div>
+ <footer>Savak · Resources Future Pakistan · works offline</footer>`;
+ progress();envInfo();
+}
+function accCls(a){return a<=5?'g':a<=10?'a':'r'}
+/* ---------- geometry ---------- */
+function toXY(cs){const lat0=cs.reduce((s,c)=>s+c.lat,0)/cs.length, lon0=cs.reduce((s,c)=>s+c.lon,0)/cs.length;const kx=111320*Math.cos(lat0*Math.PI/180),ky=110574;return cs.map(c=>({x:(c.lon-lon0)*kx,y:(c.lat-lat0)*ky}))}
+function areaM2(cs){if(cs.length<3)return 0;const p=toXY(cs);let a=0;for(let i=0;i<p.length;i++){const j=(i+1)%p.length;a+=p[i].x*p[j].y-p[j].x*p[i].y}return Math.abs(a)/2}
+function perim(cs){if(cs.length<2)return 0;const p=toXY(cs);let s=0;const n=cs.length<3?cs.length-1:cs.length;for(let i=0;i<n;i++){const j=(i+1)%p.length;s+=Math.hypot(p[j].x-p[i].x,p[j].y-p[i].y)}return s}
+function crosses(cs){if(cs.length<4)return false;const p=toXY(cs),n=p.length;const seg=i=>[p[i],p[(i+1)%n]];const ccw=(a,b,c)=>(c.y-a.y)*(b.x-a.x)-(b.y-a.y)*(c.x-a.x);
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(Math.abs(i-j)<=1||(i===0&&j===n-1))continue;const[a,b]=seg(i),[c,d]=seg(j);if(ccw(a,b,c)*ccw(a,b,d)<0&&ccw(c,d,a)*ccw(c,d,b)<0)return true}return false}
+function mapSVG(cs){if(!cs.length)return '';const p=toXY(cs);const W=320,H=200,pad=26;const xs=p.map(q=>q.x),ys=p.map(q=>q.y);const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);const span=Math.max(maxx-minx,maxy-miny,10);const k=Math.min((W-2*pad)/Math.max(maxx-minx,1e-6),(H-2*pad)/Math.max(maxy-miny,1e-6),(W-2*pad)/10);
+ const cx=(minx+maxx)/2,cy=(miny+maxy)/2;const P=q=>[W/2+(q.x-cx)*k,H/2-(q.y-cy)*k];const pts=p.map(P);
+ const shape=pts.length>=3?`<polygon points="${pts.map(a=>a.join(',')).join(' ')}" fill="rgba(21,128,61,.18)" stroke="#15803D" stroke-width="2.5"/>`:pts.length===2?`<polyline points="${pts.map(a=>a.join(',')).join(' ')}" fill="none" stroke="#15803D" stroke-width="2.5" stroke-dasharray="6 4"/>`:'';
+ const bar=Math.pow(10,Math.floor(Math.log10(span/2)));const bl=bar*k;
+ return `<svg class="map" viewBox="0 0 ${W} ${H}">${shape}${pts.map((a,i)=>`<circle cx="${a[0]}" cy="${a[1]}" r="10" fill="#0B3D2B"/><text x="${a[0]}" y="${a[1]+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#F2B630">${i+1}</text>`).join('')}<line x1="12" y1="${H-12}" x2="${12+bl}" y2="${H-12}" stroke="#5f6b64" stroke-width="2"/><text x="12" y="${H-17}" font-size="10" fill="#5f6b64">${bar} m</text><text x="${W-12}" y="18" text-anchor="end" font-size="11" fill="#5f6b64">N ↑</text></svg>`}
+function areaBox(cs){if(cs.length<3)return '';const m2=areaM2(cs),ac=m2/4046.856;const accs=cs.filter(c=>c.acc!=null).map(c=>c.acc);const worst=accs.length?Math.max(...accs):null;const st=parseFloat(S.total);
+ return `<div class="area"><div><b>${ac.toFixed(2)} acres</b><span>${Math.round(m2).toLocaleString()} m² · from ${cs.length} corners</span></div><div><b>${Math.round(perim(cs))} m</b><span>boundary length${worst!=null?` · worst corner ±${Math.round(worst)} m`:''}</span></div></div>
+ ${crosses(cs)?'<div class="warnbox">The boundary lines cross. The corners may be out of order: use ↑ to reorder, or delete and walk the boundary in order.</div>':''}
+ ${worst!=null&&worst>10?'<div class="warnbox">At least one corner is less accurate than 10 m. Re-take it in the open if you can.</div>':''}
+ ${st>0&&S.plots.length===1&&Math.abs(ac-st)/st>0.2?`<div class="warnbox">The farmer stated ${st} acres; the GPS boundary measures ${ac.toFixed(2)} acres. Check the boundary with the farmer.</div>`:''}`}
+
+/* ---------- GPS ---------- */
+let watchId=null, reads=[];
+function openGPS(){const p=S.plots[cur];if(!('geolocation' in navigator)){alert('GPS is not available here. Open the form from the Savak app icon (the web link), or type the coordinates.');return}
+ reads=[];document.getElementById('gpsTitle').textContent=`Plot ${cur+1}: corner ${p.corners.length+1}`;document.getElementById('gpsRead').innerHTML='Searching for satellites…<br><small>This can take up to a minute the first time.</small>';document.getElementById('gpsSave').disabled=true;document.getElementById('gpsModal').classList.add('show');
+ watchId=navigator.geolocation.watchPosition(pos=>{reads.push({lat:pos.coords.latitude,lon:pos.coords.longitude,acc:pos.coords.accuracy});showReads()},err=>{const r=document.getElementById('gpsRead');if(err.code===1)r.innerHTML='<b style="color:var(--red)">Location is blocked.</b><br>Allow location for this app in the phone settings, or type the coordinates instead.';else if(!reads.length)r.innerHTML='Still searching… move away from buildings and trees.'},{enableHighAccuracy:true,maximumAge:0,timeout:60000})}
+function bestFix(){const best=Math.min(...reads.map(r=>r.acc));const pick=reads.filter(r=>r.acc<=Math.max(best*1.5,best+2)).sort((a,b)=>a.acc-b.acc).slice(0,8);let w=0,la=0,lo=0;pick.forEach(r=>{const k=1/(r.acc*r.acc);w+=k;la+=r.lat*k;lo+=r.lon*k});return {lat:la/w,lon:lo/w,acc:best,n:pick.length}}
+function showReads(){const now=reads[reads.length-1],f=bestFix();const c=accCls(f.acc);
+ document.getElementById('gpsRead').innerHTML=`<div class="big acc ${c}">±${f.acc.toFixed(1)} m</div>best accuracy so far (now ±${now.acc.toFixed(1)} m)<br>${f.lat.toFixed(6)}, ${f.lon.toFixed(6)}<br><small>${reads.length} readings · ${f.acc<=5?'Good: save now.':f.acc<=10?'OK. Wait a few seconds for better.':'Weak. Wait, or move into the open.'}</small>`;
+ document.getElementById('gpsSave').disabled=false}
+function closeGPS(){if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}document.getElementById('gpsModal').classList.remove('show')}
+document.getElementById('gpsCancel').onclick=closeGPS;
+document.getElementById('gpsSave').onclick=()=>{if(!reads.length)return;const f=bestFix();S.plots[cur].corners.push({lat:+f.lat.toFixed(7),lon:+f.lon.toFixed(7),acc:+f.acc.toFixed(1),n:f.n,t:new Date().toISOString()});closeGPS();save();render();toast(`Corner ${S.plots[cur].corners.length} saved (±${Math.round(f.acc)} m)`);setTimeout(()=>document.querySelector('[data-gps]')?.scrollIntoView({block:'center'}),50)};
+
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const i=new Image();i.onload=()=>res({i,u});i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Cannot read this image'))};i.src=u})}
+function scaleTo(img,max,q){const W=img.naturalWidth,H=img.naturalHeight,k=Math.min(1,max/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);return new Promise(res=>c.toBlob(b=>{c.width=c.height=1;res({blob:b,w,h})},'image/jpeg',q))}
+/* ---------- media ---------- */
+async function addFiles(k,files){const list=S.media[k],cat=PHOTO_CATS.find(c=>c.k===k);let n=0;
+ for(const file of files){if(list.length>=cat.max){toast(`Only ${cat.max} allowed here`);break}
+  busy(true,cat.video?'Saving video…':'Saving photo…');
+  try{let rec;
+   if(cat.video||file.type.startsWith('video')){rec={id:uid(),kind:'video',full:file,ext:(file.name.split('.').pop()||'mp4').toLowerCase().slice(0,5),size:file.size,type:file.type||'video/mp4'};if(file.size>60*1048576)toast('Large video: keep it to 10–15 seconds',4000)}
+   else{const {i,u}=await loadImg(file);const full=await scaleTo(i,FULL_MAX,FULL_Q);const small=await scaleTo(i,SMALL_MAX,SMALL_Q);URL.revokeObjectURL(u);rec={id:uid(),kind:'img',full:full.blob,small:small.blob,w:full.w,h:full.h,sw:small.w,sh:small.h,ext:'jpg',size:full.blob.size,type:'image/jpeg'}}
+   rec.t=new Date().toISOString();await dbPut('m:'+rec.id,rec);MEDIA.set(rec.id,rec);if(rec.kind==='img')URLS.set(rec.id,URL.createObjectURL(rec.small));list.push(rec.id);n++}
+  catch(e){toast('Could not save: '+e.message,4000)}}
+ busy(false);save();render();if(n)toast(n===1?'Saved':'Saved '+n+' files');document.getElementById('s-photos').scrollIntoView()}
+async function removeMedia(k,id){if(!confirm('Remove this photo or video?'))return;const list=S.media[k];const i=list.indexOf(id);if(i>=0)list.splice(i,1);await dbDel('m:'+id);MEDIA.delete(id);if(URLS.has(id)){URL.revokeObjectURL(URLS.get(id));URLS.delete(id)}save();render();document.getElementById('s-photos').scrollIntoView()}
+
+/* ---------- events ---------- */
+const app=document.getElementById('app');
+const setV=(b,v)=>{if(b.startsWith('c.'))S.c[b.slice(2)]=v;else S[b]=v};
+const getV=b=>b.startsWith('c.')?S.c[b.slice(2)]:S[b];
+app.addEventListener('input',e=>{const b=e.target.dataset.bind;if(!b)return;setV(b,e.target.value);save()});
+app.addEventListener('change',e=>{const el=e.target;if(el.dataset.add&&el.files&&el.files.length){const f=[...el.files];el.value='';addFiles(el.dataset.add,f)}});
+app.addEventListener('click',e=>{const t=e.target.closest('button,[data-tick]');if(!t)return;const d=t.dataset;
+ if(t.parentElement&&t.parentElement.dataset.chips){const b=t.parentElement.dataset.chips,nv=getV(b)===d.v?'':d.v;setV(b,nv);t.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===nv));save();return}
+ if(d.tick!==undefined){S.docs[d.tick]=!S.docs[d.tick];t.classList.toggle('on',S.docs[d.tick]);t.querySelector('.box').textContent=S.docs[d.tick]?'✓':'';save();return}
+ const toGps=()=>document.getElementById('s-gps').scrollIntoView();
+ if(d.go!==undefined){cur=+d.go;render();toGps();return}
+ if(d.addplot!==undefined){S.plots.push(blankPlot());cur=S.plots.length-1;save();render();toGps();return}
+ if(d.rmplot!==undefined){if(!confirm(`Remove Plot ${cur+1} and its corners?`))return;S.plots.splice(cur,1);cur=Math.max(0,cur-1);save();render();toGps();return}
+ if(d.gps!==undefined){openGPS();return}
+ if(d.manual!==undefined){const v=document.getElementById('manualc').value;const m=v.match(/(-?\d{1,2}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)/);if(!m){toast('Type as: 24.882826, 67.031701');return}S.plots[cur].corners.push({lat:+m[1],lon:+m[2],acc:null,t:new Date().toISOString()});save();render();toGps();toast('Corner added');return}
+ if(d.delc!==undefined){if(!confirm(`Delete corner ${+d.delc+1}?`))return;S.plots[cur].corners.splice(+d.delc,1);save();render();toGps();return}
+ if(d.up!==undefined){const c=S.plots[cur].corners,i=+d.up;[c[i-1],c[i]]=[c[i],c[i-1]];save();render();toGps();return}
+ if(d.rm){const [k,id]=d.rm.split('|');removeMedia(k,id);return}
+ if(d.dl){download(d.dl);return}
+ if(d.new!==undefined){newFarmer();return}
+});
+function progress(){let tot=0,done=0;const f=v=>{tot++;if(v)done++};['farmer','village','date','total'].forEach(k=>f(S[k]));f(S.plots.some(p=>p.corners.length>=3));f(S.media.head.length);f(S.media.soil.length);
+ CHECKS.filter(q=>q.k).forEach(q=>f(S.c[q.k]));f(S.decision);document.getElementById('prog').style.width=Math.round(done/tot*100)+'%'}
+function envInfo(){const el=document.getElementById('env');if(!el)return;el.innerHTML=`Phone check: GPS ${'geolocation' in navigator&&window.isSecureContext?'ready':'<b style="color:var(--red)">not available here: type corners by hand</b>'} · storage ${db?'working':'<b style="color:var(--red)">not working: keep this page open</b>'} · ${MEDIA.size} files saved`}
+
+/* ---------- names ---------- */
+const clean=s=>String(s||'').trim().replace(/[\\/:*?"<>|#%]+/g,'-').replace(/\s+/g,' ');
+function base(){return `${clean(S.farmer)||'Farmer'}${S.village?' - '+clean(S.village):''}`}
+function mediaList(){const out=[];PHOTO_CATS.forEach(c=>S.media[c.k].forEach((id,i)=>{const m=MEDIA.get(id);if(m)out.push({m,label:`${c.f} ${i+1}`,name:`${base()} - ${c.f} ${i+1}.${m.ext}`})}));return out}
+function answer(q){const c=S.c;let v=c[q.k]||'';if(q.other&&v==='Other'&&c[q.other])v+=': '+c[q.other];if(q.unit&&v&&c[q.unit])v+=' '+c[q.unit];return v}
+/* ---------- ZIP writer (stored, no compression) ---------- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function zip(files,mime='application/zip'){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const d=new Date();const tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+ for(const f of files){const u=typeof f.data==='string'?enc.encode(f.data):f.data instanceof Uint8Array?f.data:new Uint8Array(await f.data.arrayBuffer());const nm=enc.encode(f.name),crc=crc32(u);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,u.length,true);h.setUint32(22,u.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);parts.push(h.buffer,nm,u);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,u.length,true);c.setUint32(24,u.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);cen.push(c.buffer,nm);off+=30+nm.length+u.length}
+ const cs=cen.reduce((s,p)=>s+p.byteLength,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,e.buffer],{type:mime})}
+
+/* ---------- KML ---------- */
+function kml(){const x=s=>esc(s);const pl=S.plots.map((p,i)=>({p,i})).filter(o=>o.p.corners.length>=3);
+ const poly=pl.map(({p,i})=>{const cs=[...p.corners,p.corners[0]].map(c=>`${c.lon},${c.lat},0`).join(' ');const ac=(areaM2(p.corners)/4046.856).toFixed(2);
+  return `<Placemark><name>${x(base())} - Plot ${i+1}</name><description>${x(`${ac} acres (GPS). ${p.corners.length} corners. Visit ${S.date}. Field officer: ${S.fo}.`)}</description><styleUrl>#plot</styleUrl><ExtendedData><Data name="Farmer"><value>${x(S.farmer)}</value></Data><Data name="Village"><value>${x(S.village)}</value></Data><Data name="Plot"><value>${i+1}</value></Data><Data name="Area_acres"><value>${ac}</value></Data><Data name="Visit_date"><value>${x(S.date)}</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>${cs}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`}).join('');
+ const pts=S.plots.map((p,i)=>p.corners.map((c,j)=>`<Placemark><name>Plot ${i+1} corner ${j+1}</name><description>${c.acc!=null?'GPS ±'+Math.round(c.acc)+' m':'typed'}</description><styleUrl>#pt</styleUrl><Point><coordinates>${c.lon},${c.lat},0</coordinates></Point></Placemark>`).join('')).join('');
+ return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(base())}</name><Style id="plot"><LineStyle><color>ff3d800b</color><width>3</width></LineStyle><PolyStyle><color>553d8015</color></PolyStyle></Style><Style id="pt"><IconStyle><scale>0.7</scale></IconStyle></Style>${poly}<Folder><name>Corners</name>${pts}</Folder></Document></kml>`}
+
+function x(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'')}
+function run(t,o={}){const pr=`${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}<w:sz w:val="${o.sz||20}"/>`;return String(t??'').split('\n').map((l,i)=>`${i?'<w:r><w:br/></w:r>':''}<w:r><w:rPr>${pr}</w:rPr><w:t xml:space="preserve">${x(l)}</w:t></w:r>`).join('')}
+function para(t,o={}){return `<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after??80}"/>${o.align?`<w:jc w:val="${o.align}"/>`:''}</w:pPr>${o.raw||run(t,o)}</w:p>`}
+function cell(content,w,o={}){return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:''}</w:tcPr>${content||'<w:p/>'}</w:tc>`}
+function table(rows,widths){const b='<w:top w:val="single" w:sz="4" w:color="BFC8C2"/><w:left w:val="single" w:sz="4" w:color="BFC8C2"/><w:bottom w:val="single" w:sz="4" w:color="BFC8C2"/><w:right w:val="single" w:sz="4" w:color="BFC8C2"/><w:insideH w:val="single" w:sz="4" w:color="BFC8C2"/><w:insideV w:val="single" w:sz="4" w:color="BFC8C2"/>';
+ return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblBorders>${b}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.join('')}</w:tbl>${para('',{after:120})}`}
+function heading(t){return para('',{before:200,after:100,keep:true,raw:run(t,{b:true,sz:26,color:'0B3D2B'})})}
+const TW=9906;
+/* ---------- Word report ---------- */
+async function docx(){const imgs=[];let pid=1;
+ function pic(bytes,ext,wpx,hpx,maxCm,maxHcm){let cx=Math.round(maxCm*360000),cy=Math.round(cx*hpx/wpx);const mh=Math.round(maxHcm*360000);if(cy>mh){cy=mh;cx=Math.round(cy*wpx/hpx)}const n=pid++;const rid='rIdImg'+n;imgs.push({rid,name:`image${n}.${ext}`,bytes});
+  return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Picture ${n}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="${rid}.${ext}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`}
+ const row=(...c)=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c.join('')}</w:tr>`;
+ const sec=t=>row(cell(para(t,{b:true,after:0,color:'FFFFFF'}),TW,{fill:'0B3D2B',span:2}));
+ const kv=(k,v)=>row(cell(para(k,{b:true,after:0}),4200,{fill:'EAF4EE'}),cell(para(v||'—',{after:0}),5706));
+ let body='';
+ body+=para('',{after:40,raw:run('SAVAK',{b:true,sz:34,color:'15803D'})+run('  Field Verification Report',{b:true,sz:34,color:'0B3D2B'})});
+ body+=para(`Resources Future Pakistan · Visit on ${S.date||'—'} · Generated ${new Date().toLocaleString()}`,{sz:17,color:'5F6B64',after:160});
+ const rows=[sec('Farmer'),kv('Farmer name',S.farmer),kv('Village / UC',S.village),kv('Date of visit',S.date),kv('Total area for Savak (stated)',S.total?S.total+' acres':''),kv('Field officer',S.fo)];
+ S.plots.forEach((p,i)=>{const lab=S.plots.length>1?`GPS boundary: Plot ${i+1}`:'GPS boundary';rows.push(sec(lab));
+  if(p.corners.length>=3)rows.push(kv('Area measured by GPS',`${(areaM2(p.corners)/4046.856).toFixed(2)} acres (${Math.round(areaM2(p.corners)).toLocaleString()} m²), boundary ${Math.round(perim(p.corners))} m`));
+  else rows.push(kv('Boundary','Not complete (fewer than 3 corners)'));
+  p.corners.forEach((c,j)=>rows.push(kv(`Corner ${j+1}`,`${c.lat.toFixed(6)}, ${c.lon.toFixed(6)}${c.acc!=null?'  (GPS ±'+Math.round(c.acc)+' m)':'  (typed)'}`)));
+  if(crosses(p.corners))rows.push(kv('Note','Boundary lines cross: corner order needs checking'))});
+ CHECKS.forEach(q=>{if(q.s)rows.push(sec(q.s));else rows.push(kv(`${q.n}. ${q.l}`,answer(q)))});
+ rows.push(sec('Photos and video taken'));PHOTO_CATS.forEach(c=>rows.push(kv(c.l,S.media[c.k].length?S.media[c.k].length+(c.video?' video':' photo')+(S.media[c.k].length>1?'s':''):'None')));
+ rows.push(sec('Documents collected'));DOCS.forEach((d,i)=>rows.push(kv(d,S.docs[i]?'Yes':'No')));
+ rows.push(sec('Agronomist decision'));rows.push(kv('Decision',S.decision));rows.push(kv('Notes / recommendation',S.notes));
+ body+=table(rows,[4200,5706]);
+ const ml=mediaList(),im=ml.filter(o=>o.m.kind==='img');
+ if(im.length){body+=`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`+heading('Photos');const cells=[];
+  for(const o of im){const b=new Uint8Array(await o.m.small.arrayBuffer());cells.push(cell(para('',{after:40,align:'center',raw:pic(b,'jpg',o.m.sw,o.m.sh,7.9,8.5)})+para(o.label,{align:'center',sz:17,color:'5F6B64',after:0}),4953))}
+  const rr=[];for(let i=0;i<cells.length;i+=2)rr.push(row(cells[i],cells[i+1]||cell('',4953)));body+=table(rr,[4953,4953])}
+ const vids=ml.filter(o=>o.m.kind==='video');if(vids.length)body+=para('Videos are in the Photos and Media folder: '+vids.map(o=>o.name).join('; '),{i:true,sz:18});
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+ const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`;
+ const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+ const drels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${imgs.map(i=>`<Relationship Id="${i.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${i.name}"/>`).join('')}</Relationships>`;
+ return zip([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles},{name:'word/_rels/document.xml.rels',data:drels},...imgs.map(i=>({name:'word/media/'+i.name,data:i.bytes}))],'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+
+/* ---------- downloads ---------- */
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+async function download(k){if(!S.farmer||!S.village||!S.date){alert('Please fill Farmer name, Village and Date of visit first.');document.getElementById('s-farmer').scrollIntoView();return}
+ const hasKml=S.plots.some(p=>p.corners.length>=3);const ml=mediaList();
+ try{busy(true,'Preparing download…');await new Promise(r=>setTimeout(r,30));const b=base();
+  if(k==='kml'){if(!hasKml){busy(false);alert('The boundary needs 3 or more corners first.');return}saveBlob(new Blob([kml()],{type:'application/vnd.google-earth.kml+xml'}),b+'.kml')}
+  else if(k==='form'){saveBlob(await docx(),b+' - Field Report.docx')}
+  else if(k==='media'){if(!ml.length){busy(false);alert('No photos or videos yet.');return}const f=`${b} - Photos and Media`;saveBlob(await zip(ml.map(o=>({name:`${f}/${o.name}`,data:o.m.full}))),f+'.zip')}
+  else if(k==='all'){const files=[{name:`${b}/${b} - Field Report.docx`,data:await docx()}];if(hasKml)files.push({name:`${b}/${b}.kml`,data:kml()});ml.forEach(o=>files.push({name:`${b}/Photos and Media/${o.name}`,data:o.m.full}));saveBlob(await zip(files),b+'.zip')}
+  S.dl[k]=new Date().toISOString();save();busy(false);render();document.getElementById('s-download').scrollIntoView();toast('Saved to Downloads',3500)}
+ catch(e){busy(false);alert('Download failed: '+e.message)}}
+async function newFarmer(){const ok=S.dl.all||(S.dl.form&&(S.dl.media||!mediaList().length));
+ if(!ok&&!confirm('This farmer has not been downloaded yet. Starting the next farmer will DELETE everything on this form from the phone. Continue anyway?'))return;
+ if(ok&&!confirm('Start the next farmer? This form will be cleared from the phone.'))return;
+ for(const id of [...MEDIA.keys()])await dbDel('m:'+id);URLS.forEach(u=>URL.revokeObjectURL(u));MEDIA.clear();URLS.clear();S=blank();cur=0;await dbPut('state',S);render();scrollTo(0,0);toast('New form ready')}
+
+/* ---------- start ---------- */
+(async()=>{await openDB();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+ let st=null;try{st=await dbGet('state')}catch(e){}S=st&&st.v===2?st:blank();
+ for(const id of Object.values(S.media).flat()){const m=await dbGet('m:'+id);if(m){MEDIA.set(id,m);if(m.kind==='img')URLS.set(id,URL.createObjectURL(m.small))}}
+ render();
+ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+})();
+</script>
+</body>
+</html>
