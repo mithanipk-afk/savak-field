@@ -2,105 +2,138 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <meta name="theme-color" content="#0B3D2B">
 <title>Savak Field Form</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--deep:#0B3D2B;--g:#15803D;--gl:#e7f5ec;--gold:#F2B630;--cream:#F4F1E8;--ink:#14201a;--mute:#5f6b64;--line:#dfe3df;--red:#b42318}
+:root{--deep:#0B3D2B;--g:#15803D;--gl:#EAF5EE;--gold:#F2B630;--cream:#F4F1E8;--ink:#15201A;--mute:#66726B;--line:#E2E5E1;--red:#B42318;
+ --c-green:#15803D;--c-blue:#2563EB;--c-amber:#C2410C;--c-teal:#0E7490;--c-violet:#6D28D9;--c-red:#B42318;--c-gold:#B7791F}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",Arial,sans-serif}
-header{background:var(--deep);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:20;border-bottom:4px solid var(--gold)}
-header .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-header h1{margin:0;font-size:20px;letter-spacing:.3px}header h1 b{color:var(--gold)}
-header small{font-size:12.5px;opacity:.85}
-.bar{height:6px;background:rgba(255,255,255,.22);border-radius:6px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:73px;z-index:19}
-nav a{flex:0 0 auto;font-size:14px;font-weight:600;color:var(--deep);text-decoration:none;padding:7px 12px;border-radius:999px;background:var(--gl)}
-main{max-width:720px;margin:0 auto;padding:12px 12px 120px}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);scroll-margin-top:130px}
-.card h2{margin:0 0 4px;font-size:19px;color:var(--deep)}
-.card .lead{margin:0 0 12px;color:var(--mute);font-size:14.5px}
-.card h3{margin:18px 0 10px;font-size:13.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.45 -apple-system,system-ui,"SF Pro Text",Roboto,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+svg.i{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{background:var(--deep);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 11px;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold)}
+header .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header h1{margin:0;font-size:19px;font-weight:600;letter-spacing:.2px}header h1 b{color:var(--gold);font-weight:800;letter-spacing:.6px;margin-right:4px}
+header small{font-size:12.5px;opacity:.8;display:flex;align-items:center;gap:5px}
+header small i{width:7px;height:7px;border-radius:50%;background:#4ADE80;display:inline-block}
+.bar{height:4px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+nav{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:var(--hh,70px);z-index:19;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:14px;font-weight:600;color:var(--deep);text-decoration:none;padding:7px 13px;border-radius:999px;background:var(--gl)}
+main{max-width:720px;margin:0 auto;padding:14px 12px 120px}
+.card{background:#fff;border-radius:20px;padding:18px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,28,.05),0 6px 20px rgba(16,40,28,.04);scroll-margin-top:130px}
+.card h2{margin:0 0 4px;font-size:19px;font-weight:700;color:var(--deep);display:flex;align-items:center;gap:11px;letter-spacing:-.1px}
+.chip{width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--cc,var(--g)) 11%,#fff);color:var(--cc,var(--g));flex:0 0 auto}
+.chip svg.i{width:21px;height:21px}
+.card .lead{margin:8px 0 14px;color:var(--mute);font-size:14.5px}
+.card h3{margin:20px 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:700;border-top:1px solid var(--line);padding-top:16px}
+.card h2+.f,.card h2+h3{margin-top:14px}
 .f{margin-bottom:14px}
-.f>label,.f>.t{display:block;font-weight:600;margin-bottom:6px;font-size:16px}
-.num{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;background:var(--gl);color:var(--g);border-radius:7px;font-size:13px;font-weight:700;margin-right:6px}
+.f>label,.f>.t{display:block;font-weight:600;margin-bottom:6px;font-size:15.5px}
+.num{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;background:var(--gl);color:var(--g);border-radius:7px;font-size:12.5px;font-weight:700;margin-right:7px}
 .sub{margin-top:8px}
 .f small{display:block;color:var(--mute);font-size:13.5px;margin:-3px 0 6px}
-input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:inherit;padding:12px 13px;border:2px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);min-height:50px}
-input:focus,textarea:focus{outline:none;border-color:var(--g)}
+.f small.multi{color:var(--g);font-weight:600}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:inherit;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#FBFCFB;color:var(--ink);min-height:50px;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus{outline:none;border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(21,128,61,.12)}
 textarea{min-height:96px;resize:vertical}
+.inrow{display:flex;gap:8px}.inrow input{flex:1}
+.mini{font:inherit;font-size:13.5px;font-weight:600;color:var(--g);background:var(--gl);border:0;border-radius:10px;padding:0 12px;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips button{font:inherit;font-size:15.5px;padding:10px 14px;min-height:46px;border:2px solid var(--line);background:#fff;border-radius:999px;color:var(--ink)}
+.chips button{font:inherit;font-size:15px;padding:10px 14px;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:999px;color:var(--ink)}
 .chips button.on{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+.chips[data-multi] button.on::before{content:"✓ "}
 .chips button.na{color:var(--mute)}.chips button.na.on{background:#6b7280;border-color:#6b7280;color:#fff}
-.tick{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:16px;user-select:none}
-.tick .box{flex:0 0 28px;height:28px;border:2px solid #9ca3af;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
-.tick.on{border-color:var(--g);background:#f1faf4}.tick.on .box{background:var(--g);border-color:var(--g)}
-.tabs{display:flex;gap:7px;overflow-x:auto;margin:4px 0 12px;padding-bottom:3px}
-.tabs button{font:inherit;font-size:15.5px;font-weight:600;padding:10px 16px;min-height:46px;border-radius:11px;border:2px solid var(--line);background:#fff;white-space:nowrap;color:var(--ink)}
+.tick{display:flex;align-items:center;gap:12px;padding:13px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:16px;user-select:none}
+.tick .box{flex:0 0 26px;height:26px;border:1.5px solid #9ca3af;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.tick.on{border-color:var(--g);background:#F3FAF5}.tick.on .box{background:var(--g);border-color:var(--g)}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:6px 0 12px;padding-bottom:3px}
+.tabs button{font:inherit;font-size:15px;font-weight:600;padding:9px 15px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;white-space:nowrap;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
 .tabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
-.tabs button.add{border-style:dashed;color:var(--g)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;font-size:16px;padding:12px 16px;min-height:50px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}
-.btn.alt{background:var(--deep)}.btn.ghost{background:#fff;color:var(--g);border:2px solid var(--g)}.btn.warn{background:#fff;color:var(--red);border:2px solid #f5c2bd}
+.tabs button.add{border-style:dashed;color:var(--g);border-color:#9fd3b2}
+.tabs button.add svg.i{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:650;font-size:16px;padding:12px 16px;min-height:50px;border-radius:14px;border:0;background:var(--g);color:#fff;cursor:pointer}
+.btn svg.i{width:20px;height:20px}
+.btn.alt{background:var(--deep)}.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}.btn.warn{background:#fff;color:var(--red);border:1.5px solid #f2c4bf}
+.btn.soft{background:var(--gl);color:var(--deep)}
 .btn.wide{width:100%}
-.link{font:inherit;font-size:14.5px;color:var(--red);background:none;border:0;padding:6px 0;text-decoration:underline}
-.pgrp{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:12px}
+.btn:disabled{opacity:.5}
+.btns2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btns2 .btn{font-size:15px;padding:10px 10px}
+.link{font:inherit;font-size:14.5px;color:var(--red);background:none;border:0;padding:8px 0 0;text-decoration:underline}
+.pgrp{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
 .pgrp .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.pgrp .hd b{font-size:16px}.pgrp .hd span{font-size:13px;color:var(--mute)}
+.pgrp .hd b{font-size:15.5px;font-weight:650}.pgrp .hd span{font-size:12.5px;color:var(--mute);background:#F2F4F2;border-radius:999px;padding:2px 9px}
 .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eef0ee}
+.th{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eef0ee}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
-.th .vid{display:flex;align-items:center;justify-content:center;height:100%;font-size:13px;font-weight:600;color:var(--deep);text-align:center;padding:4px}
-.th button{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:16px;line-height:28px;padding:0}
+.th .vid{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;height:100%;font-size:12.5px;font-weight:600;color:var(--deep);text-align:center;padding:4px}
+.th button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:15px;line-height:26px;padding:0}
 .addph{display:flex;gap:7px;margin-top:9px}
-.addph label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;min-height:48px;border-radius:11px;background:var(--gl);color:var(--deep);border:2px solid #cfe8d8;cursor:pointer}
-.addph label.cam{background:var(--g);color:#fff;border-color:var(--g)}
-.gpsbox{background:#f7f9f7;border:1px solid var(--line);border-radius:13px;padding:12px}
-.corners{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.addph label{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:650;font-size:15px;min-height:48px;border-radius:13px;background:var(--gl);color:var(--deep);cursor:pointer}
+.addph label svg.i{width:19px;height:19px}
+.addph label.cam{background:var(--g);color:#fff}
+.gpsbox{background:#F7F9F7;border:1px solid var(--line);border-radius:16px;padding:12px}
+.corners{width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 8px;font-variant-numeric:tabular-nums}
 .corners td,.corners th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left}
-.corners th{font-size:12.5px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.corners th{font-size:11.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .corners button{font:inherit;font-size:14px;border:0;background:none;color:var(--red);padding:4px 6px}
 .corners button.up{color:var(--deep)}
+.src{font-size:12px;font-weight:600;color:var(--mute)}
 .acc{font-weight:700}.acc.g{color:var(--g)}.acc.a{color:#b45309}.acc.r{color:var(--red)}
-svg.map{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:11px;margin-top:6px}
+svg.map{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:13px;margin-top:6px}
 .area{display:flex;gap:10px;margin-top:8px}
-.area div{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.area div{flex:1;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px}
 .area b{display:block;font-size:20px;color:var(--deep)}.area span{font-size:12.5px;color:var(--mute)}
-.warnbox{background:#fff7e6;border:1px solid #f6d58b;color:#7a4b00;border-radius:11px;padding:9px 11px;font-size:14.5px;margin-top:8px}
-.note{background:#fff7e6;border:1px solid #f6d58b;color:#7a4b00;border-radius:13px;padding:11px 13px;font-size:15px;margin-bottom:14px}
+.warnbox{background:#FFF7E6;border:1px solid #F6D58B;color:#7a4b00;border-radius:12px;padding:9px 11px;font-size:14.5px;margin-top:8px}
 .manual{display:flex;gap:7px;margin-top:9px}.manual input{flex:1;min-height:48px}
-.sig{border:2px dashed #9ca3af;border-radius:11px;background:#fafafa;width:100%;height:160px;touch-action:none;display:block}
-.sigrow{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.mapwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#DCE3DC;height:min(62vh,420px);touch-action:none;user-select:none;-webkit-user-select:none}
+.mapwrap canvas{display:block;width:100%;height:100%}
+.mapctl{position:absolute;right:9px;top:9px;display:flex;flex-direction:column;gap:7px}
+.mapctl button{width:42px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.94);color:var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font:600 22px/1 system-ui;padding:0}
+.mapctl button.on{background:var(--deep);color:#fff}
+.mapnote{font-size:13px;color:var(--mute);margin:7px 2px 0;display:flex;gap:6px;align-items:flex-start}
+.mapnote svg.i{width:16px;height:16px;margin-top:2px}
+.mapget{display:flex;gap:12px;align-items:center;border:1.5px dashed #b9d8c4;background:#F6FBF7;border-radius:14px;padding:12px;margin-top:10px}
+.mapget .chip{--cc:var(--c-teal)}
+.mapget div{flex:1;font-size:14px;color:var(--mute)}.mapget b{display:block;color:var(--ink);font-size:15px}
 .dl{display:grid;gap:9px}
-.dl .btn{justify-content:flex-start;text-align:left}
-.dl .btn small{display:block;font-weight:500;font-size:13px;opacity:.85}
-.dl .btn .ic{font-size:22px;width:30px}
-.done{font-size:12.5px;background:var(--gold);color:var(--deep);border-radius:999px;padding:2px 8px;margin-left:auto;font-weight:700}
-.modal{position:fixed;inset:0;background:rgba(11,61,43,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.dlb{display:flex;align-items:center;gap:13px;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 13px;min-height:64px;color:var(--ink);cursor:pointer}
+.dlb .chip{width:42px;height:42px}
+.dlb span.tx{flex:1;font-weight:650;font-size:16px}.dlb small{display:block;font-weight:450;font-size:13px;color:var(--mute);margin-top:1px}
+.dlb.main{border-color:color-mix(in srgb,var(--c-green) 45%,#fff);background:#F6FBF7}
+.dlb.next{border-color:#F2C4BF}.dlb.next span.tx{color:var(--red)}
+.done{font-size:12px;background:var(--gold);color:var(--deep);border-radius:999px;padding:3px 9px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(11,61,43,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.show{display:flex}
-.sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
 .sheet h3{margin:0 0 6px;font-size:19px;color:var(--deep)}
-.gpsread{font-size:15.5px;background:#f7f9f7;border-radius:12px;padding:12px;margin:10px 0;line-height:1.6}
+.sheet p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.gpsread{font-size:15.5px;background:#F7F9F7;border-radius:14px;padding:12px;margin:10px 0;line-height:1.6}
 .big{font-size:30px;font-weight:800}
 .row2{display:flex;gap:8px}.row2 .btn{flex:1}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14201a;color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;z-index:60;max-width:90%;text-align:center;pointer-events:none}
+.prog2{height:8px;background:#E6ECE7;border-radius:8px;overflow:hidden;margin:12px 0 8px}.prog2 i{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#15201A;color:#fff;padding:12px 16px;border-radius:14px;font-size:15px;opacity:0;transition:opacity .25s;z-index:60;max-width:90%;text-align:center;pointer-events:none}
 .toast.show{opacity:1}
-.busy{position:fixed;inset:0;background:rgba(255,255,255,.75);display:none;align-items:center;justify-content:center;z-index:70;font-weight:700;color:var(--deep);font-size:18px}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.78);display:none;align-items:center;justify-content:center;z-index:70;font-weight:700;color:var(--deep);font-size:18px}
 .busy.show{display:flex}
-.env{font-size:13px;color:var(--mute);line-height:1.6}
-footer{text-align:center;font-size:12px;color:var(--mute);padding:6px 0 0}
+.env{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.env span{font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 10px;background:var(--gl);color:var(--deep);display:inline-flex;align-items:center;gap:5px}
+.env span.bad{background:#FDECEA;color:var(--red)}.env span.off{background:#F1F2F1;color:var(--mute)}
+.env span i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:8px 0 0;letter-spacing:.1px}
 </style>
 </head>
 <body>
 <header>
- <div class="row"><h1><b>SAVAK</b> Field Form</h1><small id="saved">Saved on this phone</small></div>
+ <div class="row"><h1><b>SAVAK</b>Field Form</h1><small><i></i><span id="saved">Saved on this phone</span></small></div>
  <div class="bar"><i id="prog"></i></div>
 </header>
 <nav>
- <a href="#s-farmer">Farmer</a><a href="#s-gps">GPS boundary</a><a href="#s-checks">Land checks</a><a href="#s-photos">Photos</a><a href="#s-docs">Documents</a><a href="#s-decision">Decision</a><a href="#s-download">Download</a>
+ <a href="#s-farmer">Personal</a><a href="#s-gps">KML</a><a href="#s-checks">Land</a><a href="#s-photos">Photos</a><a href="#s-docs">Documents</a><a href="#s-decision">Decision</a><a href="#s-download">Download</a>
 </nav>
 <main id="app"></main>
 <div class="modal" id="gpsModal"><div class="sheet">
@@ -109,22 +142,56 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:6px 0 0}
  <div class="gpsread" id="gpsRead">Searching for satellites…</div>
  <div class="row2"><button class="btn warn" id="gpsCancel">Cancel</button><button class="btn" id="gpsSave" disabled>Save corner</button></div>
 </div></div>
+<div class="modal" id="askModal"><div class="sheet">
+ <h3 id="askTitle"></h3><p id="askBody"></p>
+ <div class="row2"><button class="btn warn" id="askNo">Cancel</button><button class="btn" id="askYes">Yes</button></div>
+</div></div>
+<div class="modal" id="mapModal"><div class="sheet">
+ <h3 id="mapDlTitle">Downloading satellite map</h3><p id="mapDlBody">Keep this screen open and stay on wifi.</p>
+ <div class="prog2"><i id="mapDlBar"></i></div>
+ <div style="font-size:14px;color:var(--mute);margin-bottom:14px" id="mapDlTxt"></div>
+ <button class="btn warn wide" id="mapDlStop">Stop (can resume later)</button>
+</div></div>
 <div class="toast" id="toast"></div>
 <div class="busy" id="busy">Working…</div>
 <script>
+/* ---------- line icons (single stroke style) ---------- */
+const IC={
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ kml:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+ land:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+ camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+ doc:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M16 13H8M16 17H8M10 9H8"/>',
+ check:'<circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+ pack:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+ image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+ next:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+ gps:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ paste:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14h6M12 11v6"/>',
+ ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+ layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+ video:'<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ sat:'<path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/>'};
+const ico=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const chip=(n,c)=>`<span class="chip" style="--cc:var(--c-${c})">${ico(n)}</span>`;
+
 const YN=['Yes','No'];
 const CHECKS=[
  {s:'Land'},
  {k:'crop',l:'Current crop on the land',t:'text'},
  {s:'Soil'},
- {k:'stype',l:'Soil type',o:['Silt loam','Silty clay','Loam','Sandy clay','Sandy clay loam']},
- {k:'scol',l:'Soil colour',o:['Dark brown or black','Brown','Pale brown','Light grey','Grey to reddish-brown','Reddish-brown']},
+ {k:'stype',l:'Soil type',o:['Silt loam','Silty clay','Loam','Sandy clay','Sandy clay loam'],multi:true},
+ {k:'scol',l:'Soil colour',o:['Dark brown or black','Brown','Pale brown','Light grey','Grey to reddish-brown','Reddish-brown'],multi:true},
  {k:'smoist',l:'Soil moisture',o:['Dry (0%)','Moderate (<30%)','Wet (>30%)']},
  {k:'ssal',l:'Soil salinity',o:['Low (<2 dS/m)','Moderate (4–8 dS/m)','High (>8 dS/m)']},
  {k:'ph',l:'Soil pH',t:'num',h:'Number, 0–14'},
  {s:'Water'},
  {k:'wph',l:'Water pH',t:'num',h:'Number, 0–14'},
- {k:'wsrc',l:'Water source',o:['Canal','Tube well']},
+ {k:'wsrc',l:'Water source',o:['Canal','Tube well','Rain-fed','Other'],other:'wsrc_other',nona:true},
  {k:'wavail',l:'How often is water available for irrigation?',o:['Available all the time','Once a week','Once in 2 weeks','Once a month','Unreliable','Other'],other:'wavail_other'},
  {k:'wdist',l:'Distance from water source',t:'num',h:'Write the number, then pick the unit the farmer used',unit:'wdunit',units:['Feet','Metres','Karam','Kilometres','Other']},
  {k:'pump',l:'Pump available? If yes, which',o:['No','Irrigation','Drainage','Ground pump']},
@@ -146,6 +213,7 @@ const PHOTO_CATS=[
 const DOCS=['Form VII','Other property document','Farmer onboarding form completed'];
 const DECISION=['Approved for Mango','Conditionally approved for Mango','Approved for Chikoo','Conditionally approved for Chikoo','Conditionally disapproved','Disapproved'];
 const FULL_MAX=2560, FULL_Q=0.9, SMALL_MAX=1200, SMALL_Q=0.75;
+
 /* ---------- storage (IndexedDB, falls back to memory) ---------- */
 let db=null; const MEM=new Map();
 function openDB(){return new Promise(res=>{try{const r=indexedDB.open('savak_field_form_v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})}
@@ -157,8 +225,9 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 /* ---------- state ---------- */
 let S, cur=0; const MEDIA=new Map(), URLS=new Map();
+function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function blankPlot(){return {corners:[]}}
-function blank(){return {v:2,farmer:'',village:'',date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),fo:lsGet('savak_fo')||'',total:'',c:{},plots:[blankPlot()],media:{head:[],field:[],soil:[],crop:[],docs:[],video:[]},docs:{},decision:'',notes:'',dl:{}}}
+function blank(){return {v:2,farmer:'',phone:'',wa:'',village:'',date:today(),fo:lsGet('savak_fo')||'',total:'',c:{},plots:[blankPlot()],media:{head:[],field:[],soil:[],crop:[],docs:[],video:[]},docs:{},decision:'',notes:'',dl:{}}}
 let saveT=null;
 function save(){if(S.fo)lsSet('savak_fo',S.fo);clearTimeout(saveT);saveT=setTimeout(async()=>{const ok=await dbPut('state',JSON.parse(JSON.stringify(S)));document.getElementById('saved').textContent=ok?'Saved on this phone':'Not saved: keep this page open';},250);progress()}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -167,62 +236,71 @@ function busy(on,msg){const b=document.getElementById('busy');b.textContent=msg|
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 
 /* ---------- render ---------- */
+
 /* ---------- render ---------- */
-function inp(bind,val,ph='',mode=''){return `<input type="text" ${mode?`inputmode="${mode}"`:''} value="${esc(val)}" data-bind="${bind}" placeholder="${esc(ph)}">`}
-function chipsH(bind,opts,val,na=true){return `<div class="chips" data-chips="${bind}">${opts.map(o=>`<button type="button" class="${val===o?'on':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}${na?`<button type="button" class="na ${val==='NA'?'on':''}" data-v="NA">NA</button>`:''}</div>`}
-function thumbs(ids,where){return ids.map((id,i)=>{const m=MEDIA.get(id);if(!m)return '';const inner=m.kind==='video'?`<div class="vid">▶ Video ${i+1}<br>${(m.size/1048576).toFixed(1)} MB</div>`:`<img src="${URLS.get(id)||''}" alt="">`;return `<div class="th">${inner}<button type="button" data-rm="${where}|${id}" aria-label="Remove">×</button></div>`}).join('')}
+function inp(bind,val,ph='',mode='',type='text'){return `<input type="${type}" ${mode?`inputmode="${mode}"`:''} value="${esc(val)}" data-bind="${bind}" placeholder="${esc(ph)}">`}
+const multiVals=v=>String(v||'').split(', ').filter(Boolean);
+function chipsH(bind,opts,val,na=true,multi=false){const on=o=>multi?multiVals(val).includes(o):val===o;
+ return `<div class="chips" data-chips="${bind}" ${multi?'data-multi="1"':''}>${opts.map(o=>`<button type="button" class="${on(o)?'on':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}${na?`<button type="button" class="na ${val==='NA'?'on':''}" data-v="NA">NA</button>`:''}</div>`}
+function thumbs(ids,where){return ids.map((id,i)=>{const m=MEDIA.get(id);if(!m)return '';const inner=m.kind==='video'?`<div class="vid">${ico('video')}Video ${i+1}<br>${(m.size/1048576).toFixed(1)} MB</div>`:`<img src="${URLS.get(id)||''}" alt="">`;return `<div class="th">${inner}<button type="button" data-rm="${where}|${id}" aria-label="Remove">×</button></div>`}).join('')}
 function photoGroup(cat,ids){const full=ids.length>=cat.max;const acc=cat.video?'video/*':'image/*';
  return `<div class="pgrp"><div class="hd"><b>${cat.l}</b><span>${ids.length} of ${cat.max}</span></div>${ids.length?`<div class="thumbs">${thumbs(ids,cat.k)}</div>`:''}
- ${full?'':`<div class="addph"><label class="cam">${cat.video?'🎥 Record':'📷 Camera'}<input type="file" accept="${acc}" capture="environment" hidden data-add="${cat.k}"></label><label>Upload<input type="file" accept="${acc}" ${cat.video?'':'multiple'} hidden data-add="${cat.k}"></label></div>`}</div>`}
+ ${full?'':`<div class="addph"><label class="cam">${ico(cat.video?'video':'camera')}${cat.video?'Record':'Camera'}<input type="file" accept="${acc}" capture="environment" hidden data-add="${cat.k}"></label><label>${ico('upload')}Upload<input type="file" accept="${acc}" ${cat.video?'':'multiple'} hidden data-add="${cat.k}"></label></div>`}</div>`}
+function srcTag(k){return k.acc!=null?`<span class="acc ${accCls(k.acc)}">±${Math.round(k.acc)}</span>`:`<span class="src">${k.src==='map'?'map':k.src==='paste'?'pasted':'typed'}</span>`}
 function render(){
- const p=S.plots[cur]||S.plots[0],c=S.c;
+ if(cur>=S.plots.length)cur=S.plots.length-1;
+ const p=S.plots[cur],c=S.c;
  const checks=CHECKS.map(q=>{if(q.s)return `<h3>${q.s}</h3>`;
-  let h=`<div class="f"><div class="t"><span class="num">${q.n}</span>${q.l}</div>${q.h?`<small>${q.h}</small>`:''}`;
-  if(q.o){h+=chipsH('c.'+q.k,q.o,c[q.k]);if(q.other)h+=`<div class="sub">${inp('c.'+q.other,c[q.other],'If Other, describe')}</div>`}
+  let h=`<div class="f"><div class="t"><span class="num">${q.n}</span>${q.l}</div>${q.multi?'<small class="multi">Select all that apply</small>':''}${q.h?`<small>${q.h}</small>`:''}`;
+  if(q.o){h+=chipsH('c.'+q.k,q.o,c[q.k],!q.nona,q.multi);if(q.other)h+=`<div class="sub">${inp('c.'+q.other,c[q.other],'If Other, describe')}</div>`}
   else{h+=inp('c.'+q.k,c[q.k],q.t==='num'?'Number or NA':'',q.t==='num'?'decimal':'');if(q.unit)h+=`<div class="sub">${chipsH('c.'+q.unit,q.units,c[q.unit],false)}</div>`}
   return h+'</div>'}).join('');
- const dlBtn=(k,ic,t,sub)=>`<button class="btn ${k==='all'?'':'ghost'}" data-dl="${k}"><span class="ic">${ic}</span><span>${t}<small>${sub}</small></span>${S.dl[k]?'<span class="done">Done</span>':''}</button>`;
+ const dlBtn=(k,ic,col,t,sub)=>`<button class="dlb ${k==='all'?'main':''}" data-dl="${k}">${chip(ic,col)}<span class="tx">${t}<small>${sub}</small></span>${S.dl[k]?'<span class="done">Done</span>':''}</button>`;
+ const multi=S.plots.length>1;
  document.getElementById('app').innerHTML=`
- <div class="note">Check the land yourself; do not copy the farmer's answers from the app. Tap <b>NA</b> if a check could not be done, and say why in the notes.</div>
- <div class="card" id="s-farmer"><h2>👤 Farmer</h2>
+ <div class="card" id="s-farmer"><h2>${chip('user','green')}Personal details</h2>
   <div class="f"><label>Farmer name</label>${inp('farmer',S.farmer)}</div>
+  <div class="f"><label>Phone number</label>${inp('phone',S.phone,'03xx xxxxxxx','tel','tel')}</div>
+  <div class="f"><label>WhatsApp number</label><div class="inrow">${inp('wa',S.wa,'03xx xxxxxxx','tel','tel')}<button type="button" class="mini" data-same>Same as phone</button></div></div>
   <div class="f"><label>Village / UC</label>${inp('village',S.village)}</div>
   <div class="f"><label>Date of visit</label><input type="date" value="${esc(S.date)}" data-bind="date"></div>
   <div class="f"><label>Total area for Savak (acres)</label>${inp('total',S.total,'','decimal')}</div>
-  <div class="f"><label>Field officer</label>${inp('fo',S.fo)}</div>
+  <div class="f" style="margin-bottom:0"><label>Field officer</label>${inp('fo',S.fo)}</div>
  </div>
- <div class="card" id="s-gps"><h2>📍 GPS boundary</h2><p class="lead">Walk the boundary and tap the button at each corner, in order. A triangle needs 3 corners, most plots 4 or more.</p>
-  ${S.plots.length>1||p.corners.length?`<div class="tabs">${S.plots.map((_,i)=>`<button type="button" class="${i===cur?'on':''}" data-go="${i}">Plot ${i+1}</button>`).join('')}${S.plots.length<5?`<button type="button" class="add" data-addplot>+ Another plot</button>`:''}</div>`:''}
+ <div class="card" id="s-gps"><h2>${chip('kml','teal')}KML file</h2><p class="lead">Add each corner of the plot in order. If the farmer has more than one plot, add each plot separately with <b>Add plot</b>.</p>
+  <div class="tabs">${S.plots.map((q,i)=>`<button type="button" class="${i===cur?'on':''}" data-go="${i}">Plot ${i+1}${q.corners.length>=3?` · ${(areaM2(q.corners)/4046.856).toFixed(1)} ac`:''}</button>`).join('')}${S.plots.length<8?`<button type="button" class="add" data-addplot>${ico('plus')}Add plot</button>`:''}</div>
   <div class="gpsbox">
-   ${p.corners.length?`<table class="corners"><tr><th>#</th><th>Latitude, longitude</th><th>±m</th><th></th></tr>${p.corners.map((k,i)=>`<tr><td>${i+1}</td><td>${k.lat.toFixed(6)}, ${k.lon.toFixed(6)}</td><td>${k.acc!=null?`<span class="acc ${accCls(k.acc)}">${Math.round(k.acc)}</span>`:'typed'}</td><td style="white-space:nowrap">${i?`<button class="up" data-up="${i}" aria-label="Move up">↑</button>`:''}<button data-delc="${i}">Delete</button></td></tr>`).join('')}</table>`:''}
-   ${mapSVG(p.corners)}
+   <div id="mapslot"></div>
+   ${p.corners.length?`<table class="corners"><tr><th>#</th><th>Latitude, longitude</th><th>±m</th><th></th></tr>${p.corners.map((k,i)=>`<tr><td>${i+1}</td><td>${k.lat.toFixed(6)}, ${k.lon.toFixed(6)}</td><td>${srcTag(k)}</td><td style="white-space:nowrap">${i?`<button class="up" data-up="${i}" aria-label="Move up">↑</button>`:''}<button data-delc="${i}">Delete</button></td></tr>`).join('')}</table>`:''}
    ${areaBox(p.corners)}
-   <button class="btn wide" style="margin-top:10px" data-gps>📍 Add corner ${p.corners.length+1} with GPS</button>
+   <button class="btn wide" style="margin-top:10px" data-gps>${ico('gps')}Add corner ${p.corners.length+1}${multi?` to Plot ${cur+1}`:''} with GPS</button>
+   <div class="btns2"><button class="btn soft" data-gmaps>${ico('ext')}Open Google Maps</button><button class="btn soft" data-paste>${ico('paste')}Paste corner</button></div>
    <div class="manual"><input type="text" id="manualc" placeholder="Or type: 24.882826, 67.031701" inputmode="decimal"><button class="btn alt" data-manual>Add</button></div>
   </div>
-  ${S.plots.length>1?`<button type="button" class="link" data-rmplot>Remove Plot ${cur+1}</button>`:''}
+  ${multi?`<button type="button" class="link" data-rmplot>Remove Plot ${cur+1}</button>`:''}
  </div>
- <div class="card" id="s-checks"><h2>🌱 Land checks</h2>${checks}</div>
- <div class="card" id="s-photos"><h2>📷 Photos and video</h2><p class="lead">Tap Camera to take a photo now. Up to 4 of each.</p>
+ <div class="card" id="s-checks"><h2>${chip('land','green')}Land details</h2>${checks}</div>
+ <div class="card" id="s-photos"><h2>${chip('camera','amber')}Photos and media</h2><p class="lead">Tap Camera to take a photo now. Up to 4 of each.</p>
   ${PHOTO_CATS.map(k=>photoGroup(k,S.media[k.k])).join('')}
  </div>
- <div class="card" id="s-docs"><h2>📄 Documents collected</h2>${DOCS.map((o,i)=>`<div class="tick ${S.docs[i]?'on':''}" data-tick="${i}"><span class="box">${S.docs[i]?'✓':''}</span><span>${esc(o)}</span></div>`).join('')}</div>
- <div class="card" id="s-decision"><h2>✅ Agronomist decision</h2>${chipsH('decision',DECISION,S.decision,false)}
-  <div class="f" style="margin-top:14px"><label>Notes / recommendation</label><textarea data-bind="notes">${esc(S.notes)}</textarea></div></div>
- <div class="card" id="s-download"><h2>⬇️ Download</h2><p class="lead">Files go to this phone's Downloads folder. Download everything before starting the next farmer.</p>
+ <div class="card" id="s-docs"><h2>${chip('doc','blue')}Documents collected</h2><div style="height:10px"></div>${DOCS.map((o,i)=>`<div class="tick ${S.docs[i]?'on':''}" data-tick="${i}"><span class="box">${S.docs[i]?'✓':''}</span><span>${esc(o)}</span></div>`).join('')}</div>
+ <div class="card" id="s-decision"><h2>${chip('check','violet')}Agronomist decision</h2><div style="height:12px"></div>${chipsH('decision',DECISION,S.decision,false)}
+  <div class="f" style="margin-top:16px;margin-bottom:0"><label>Notes / recommendation</label><textarea data-bind="notes">${esc(S.notes)}</textarea></div></div>
+ <div class="card" id="s-download"><h2>${chip('download','green')}Download</h2><p class="lead">Files go to this phone's Downloads folder. Download everything before starting the next farmer.</p>
   <div class="dl">
-   ${dlBtn('all','📦','Download all','Word report, KML, photos and video in one folder (zip)')}
-   ${dlBtn('form','📄','Download form','Word report with photos (.docx)')}
-   ${dlBtn('media','🖼️','Download photos and media','Full quality, labelled, in one folder (zip)')}
-   ${dlBtn('kml','🗺️','Download KML','Plot boundary for Google Earth and the dashboard')}
+   ${dlBtn('all','pack','green','Download all','Word report, KML, photos and video in one folder (zip)')}
+   ${dlBtn('form','doc','blue','Download form','Word report with photos (.docx)')}
+   ${dlBtn('media','image','amber','Download photos and media','Full quality, labelled, in one folder (zip)')}
+   ${dlBtn('kml','kml','teal','Download KML','Plot boundaries for Google Earth and the dashboard')}
+   <button class="dlb next" data-new>${chip('next','red')}<span class="tx">Start next farmer<small>Clears this form from the phone</small></span></button>
   </div>
-  <button class="btn warn wide" style="margin-top:14px" data-new>Start next farmer</button>
-  <div class="env" id="env" style="margin-top:12px"></div>
+  <div class="env" id="env"></div>
  </div>
- <footer>Savak · Resources Future Pakistan · works offline</footer>`;
- progress();envInfo();
+ <footer>Savak · Resources Future Pakistan · Offline field data form</footer>`;
+ progress();envInfo();mapMount();
 }
 function accCls(a){return a<=5?'g':a<=10?'a':'r'}
+
 /* ---------- geometry ---------- */
 function toXY(cs){const lat0=cs.reduce((s,c)=>s+c.lat,0)/cs.length, lon0=cs.reduce((s,c)=>s+c.lon,0)/cs.length;const kx=111320*Math.cos(lat0*Math.PI/180),ky=110574;return cs.map(c=>({x:(c.lon-lon0)*kx,y:(c.lat-lat0)*ky}))}
 function areaM2(cs){if(cs.length<3)return 0;const p=toXY(cs);let a=0;for(let i=0;i<p.length;i++){const j=(i+1)%p.length;a+=p[i].x*p[j].y-p[j].x*p[i].y}return Math.abs(a)/2}
@@ -240,21 +318,24 @@ function areaBox(cs){if(cs.length<3)return '';const m2=areaM2(cs),ac=m2/4046.856
  ${worst!=null&&worst>10?'<div class="warnbox">At least one corner is less accurate than 10 m. Re-take it in the open if you can.</div>':''}
  ${st>0&&S.plots.length===1&&Math.abs(ac-st)/st>0.2?`<div class="warnbox">The farmer stated ${st} acres; the GPS boundary measures ${ac.toFixed(2)} acres. Check the boundary with the farmer.</div>`:''}`}
 
+
 /* ---------- GPS ---------- */
 let watchId=null, reads=[];
 function openGPS(){const p=S.plots[cur];if(!('geolocation' in navigator)){alert('GPS is not available here. Open the form from the Savak app icon (the web link), or type the coordinates.');return}
- reads=[];document.getElementById('gpsTitle').textContent=`Plot ${cur+1}: corner ${p.corners.length+1}`;document.getElementById('gpsRead').innerHTML='Searching for satellites…<br><small>This can take up to a minute the first time.</small>';document.getElementById('gpsSave').disabled=true;document.getElementById('gpsModal').classList.add('show');
- watchId=navigator.geolocation.watchPosition(pos=>{reads.push({lat:pos.coords.latitude,lon:pos.coords.longitude,acc:pos.coords.accuracy});showReads()},err=>{const r=document.getElementById('gpsRead');if(err.code===1)r.innerHTML='<b style="color:var(--red)">Location is blocked.</b><br>Allow location for this app in the phone settings, or type the coordinates instead.';else if(!reads.length)r.innerHTML='Still searching… move away from buildings and trees.'},{enableHighAccuracy:true,maximumAge:0,timeout:60000})}
+ mapWatch(false);reads=[];document.getElementById('gpsTitle').textContent=`Plot ${cur+1}: corner ${p.corners.length+1}`;document.getElementById('gpsRead').innerHTML='Searching for satellites…<br><small>This can take up to a minute the first time.</small>';document.getElementById('gpsSave').disabled=true;document.getElementById('gpsModal').classList.add('show');
+ watchId=navigator.geolocation.watchPosition(pos=>{reads.push({lat:pos.coords.latitude,lon:pos.coords.longitude,acc:pos.coords.accuracy});MAP.setMe(pos.coords);showReads()},err=>{const r=document.getElementById('gpsRead');if(err.code===1)r.innerHTML='<b style="color:var(--red)">Location is blocked.</b><br>Allow location for this app in the phone settings, or type the coordinates instead.';else if(!reads.length)r.innerHTML='Still searching… move away from buildings and trees.'},{enableHighAccuracy:true,maximumAge:0,timeout:60000})}
 function bestFix(){const best=Math.min(...reads.map(r=>r.acc));const pick=reads.filter(r=>r.acc<=Math.max(best*1.5,best+2)).sort((a,b)=>a.acc-b.acc).slice(0,8);let w=0,la=0,lo=0;pick.forEach(r=>{const k=1/(r.acc*r.acc);w+=k;la+=r.lat*k;lo+=r.lon*k});return {lat:la/w,lon:lo/w,acc:best,n:pick.length}}
 function showReads(){const now=reads[reads.length-1],f=bestFix();const c=accCls(f.acc);
  document.getElementById('gpsRead').innerHTML=`<div class="big acc ${c}">±${f.acc.toFixed(1)} m</div>best accuracy so far (now ±${now.acc.toFixed(1)} m)<br>${f.lat.toFixed(6)}, ${f.lon.toFixed(6)}<br><small>${reads.length} readings · ${f.acc<=5?'Good: save now.':f.acc<=10?'OK. Wait a few seconds for better.':'Weak. Wait, or move into the open.'}</small>`;
  document.getElementById('gpsSave').disabled=false}
-function closeGPS(){if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}document.getElementById('gpsModal').classList.remove('show')}
+function closeGPS(){if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}document.getElementById('gpsModal').classList.remove('show');if(MAP.ready&&MAP.cv)mapWatch(true)}
 document.getElementById('gpsCancel').onclick=closeGPS;
-document.getElementById('gpsSave').onclick=()=>{if(!reads.length)return;const f=bestFix();S.plots[cur].corners.push({lat:+f.lat.toFixed(7),lon:+f.lon.toFixed(7),acc:+f.acc.toFixed(1),n:f.n,t:new Date().toISOString()});closeGPS();save();render();toast(`Corner ${S.plots[cur].corners.length} saved (±${Math.round(f.acc)} m)`);setTimeout(()=>document.querySelector('[data-gps]')?.scrollIntoView({block:'center'}),50)};
+document.getElementById('gpsSave').onclick=()=>{if(!reads.length)return;const f=bestFix();S.plots[cur].corners.push({lat:+f.lat.toFixed(7),lon:+f.lon.toFixed(7),acc:+f.acc.toFixed(1),n:f.n,src:'gps',t:new Date().toISOString()});closeGPS();save();render();toast(`Corner ${S.plots[cur].corners.length} saved (±${Math.round(f.acc)} m)`);setTimeout(()=>document.querySelector('[data-gps]')?.scrollIntoView({block:'center'}),50)};
+
 
 function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const i=new Image();i.onload=()=>res({i,u});i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Cannot read this image'))};i.src=u})}
 function scaleTo(img,max,q){const W=img.naturalWidth,H=img.naturalHeight,k=Math.min(1,max/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);return new Promise(res=>c.toBlob(b=>{c.width=c.height=1;res({blob:b,w,h})},'image/jpeg',q))}
+
 /* ---------- media ---------- */
 async function addFiles(k,files){const list=S.media[k],cat=PHOTO_CATS.find(c=>c.k===k);let n=0;
  for(const file of files){if(list.length>=cat.max){toast(`Only ${cat.max} allowed here`);break}
@@ -274,29 +355,201 @@ const getV=b=>b.startsWith('c.')?S.c[b.slice(2)]:S[b];
 app.addEventListener('input',e=>{const b=e.target.dataset.bind;if(!b)return;setV(b,e.target.value);save()});
 app.addEventListener('change',e=>{const el=e.target;if(el.dataset.add&&el.files&&el.files.length){const f=[...el.files];el.value='';addFiles(el.dataset.add,f)}});
 app.addEventListener('click',e=>{const t=e.target.closest('button,[data-tick]');if(!t)return;const d=t.dataset;
- if(t.parentElement&&t.parentElement.dataset.chips){const b=t.parentElement.dataset.chips,nv=getV(b)===d.v?'':d.v;setV(b,nv);t.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===nv));save();return}
+ if(t.parentElement&&t.parentElement.dataset.chips){const pe=t.parentElement,b=pe.dataset.chips;let nv;
+  if(pe.dataset.multi&&d.v!=='NA'){const opts=[...pe.querySelectorAll('button')].map(x=>x.dataset.v);let cur2=multiVals(getV(b)).filter(v=>v!=='NA');cur2=cur2.includes(d.v)?cur2.filter(v=>v!==d.v):[...cur2,d.v];nv=opts.filter(o=>cur2.includes(o)).join(', ');pe.querySelectorAll('button').forEach(x=>x.classList.toggle('on',cur2.includes(x.dataset.v)))}
+  else{nv=getV(b)===d.v?'':d.v;pe.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===nv))}
+  setV(b,nv);save();return}
  if(d.tick!==undefined){S.docs[d.tick]=!S.docs[d.tick];t.classList.toggle('on',S.docs[d.tick]);t.querySelector('.box').textContent=S.docs[d.tick]?'✓':'';save();return}
  const toGps=()=>document.getElementById('s-gps').scrollIntoView();
  if(d.go!==undefined){cur=+d.go;render();toGps();return}
  if(d.addplot!==undefined){S.plots.push(blankPlot());cur=S.plots.length-1;save();render();toGps();return}
  if(d.rmplot!==undefined){if(!confirm(`Remove Plot ${cur+1} and its corners?`))return;S.plots.splice(cur,1);cur=Math.max(0,cur-1);save();render();toGps();return}
  if(d.gps!==undefined){openGPS();return}
- if(d.manual!==undefined){const v=document.getElementById('manualc').value;const m=v.match(/(-?\d{1,2}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)/);if(!m){toast('Type as: 24.882826, 67.031701');return}S.plots[cur].corners.push({lat:+m[1],lon:+m[2],acc:null,t:new Date().toISOString()});save();render();toGps();toast('Corner added');return}
+ if(d.manual!==undefined){const v=document.getElementById('manualc').value;const m=parseLL(v);if(!m){toast('Type as: 24.882826, 67.031701');return}addCorner(m.lat,m.lon,'typed');return}
+ if(d.same!==undefined){S.wa=S.phone;save();render();document.getElementById('s-farmer').scrollIntoView();return}
+ if(d.paste!==undefined){pasteCorner();return}
+ if(d.gmaps!==undefined){openGmaps();return}
  if(d.delc!==undefined){if(!confirm(`Delete corner ${+d.delc+1}?`))return;S.plots[cur].corners.splice(+d.delc,1);save();render();toGps();return}
  if(d.up!==undefined){const c=S.plots[cur].corners,i=+d.up;[c[i-1],c[i]]=[c[i],c[i-1]];save();render();toGps();return}
  if(d.rm){const [k,id]=d.rm.split('|');removeMedia(k,id);return}
  if(d.dl){download(d.dl);return}
  if(d.new!==undefined){newFarmer();return}
 });
-function progress(){let tot=0,done=0;const f=v=>{tot++;if(v)done++};['farmer','village','date','total'].forEach(k=>f(S[k]));f(S.plots.some(p=>p.corners.length>=3));f(S.media.head.length);f(S.media.soil.length);
+function progress(){let tot=0,done=0;const f=v=>{tot++;if(v)done++};['farmer','phone','village','date','total'].forEach(k=>f(S[k]));f(S.plots.some(p=>p.corners.length>=3));f(S.media.head.length);f(S.media.soil.length);
  CHECKS.filter(q=>q.k).forEach(q=>f(S.c[q.k]));f(S.decision);document.getElementById('prog').style.width=Math.round(done/tot*100)+'%'}
-function envInfo(){const el=document.getElementById('env');if(!el)return;el.innerHTML=`Phone check: GPS ${'geolocation' in navigator&&window.isSecureContext?'ready':'<b style="color:var(--red)">not available here: type corners by hand</b>'} · storage ${db?'working':'<b style="color:var(--red)">not working: keep this page open</b>'} · ${MEDIA.size} files saved`}
+function envInfo(){const el=document.getElementById('env');if(!el)return;const gpsOk='geolocation' in navigator&&window.isSecureContext;const n=MEDIA.size;
+ el.innerHTML=`<span class="${gpsOk?'':'bad'}"><i></i>GPS: ${gpsOk?'Ready':'Not available, type corners'}</span><span class="${db?'':'bad'}"><i></i>Storage: ${db?'Working':'Not working, keep this page open'}</span><span><i></i>${n} ${n===1?'file':'files'} saved</span><span class="${MAP.ready?'':'off'}"><i></i>Satellite map: ${MAP.ready?'On this phone':'Not downloaded'}</span>`}
 
 /* ---------- names ---------- */
 const clean=s=>String(s||'').trim().replace(/[\\/:*?"<>|#%]+/g,'-').replace(/\s+/g,' ');
 function base(){return `${clean(S.farmer)||'Farmer'}${S.village?' - '+clean(S.village):''}`}
 function mediaList(){const out=[];PHOTO_CATS.forEach(c=>S.media[c.k].forEach((id,i)=>{const m=MEDIA.get(id);if(m)out.push({m,label:`${c.f} ${i+1}`,name:`${base()} - ${c.f} ${i+1}.${m.ext}`})}));return out}
 function answer(q){const c=S.c;let v=c[q.k]||'';if(q.other&&v==='Other'&&c[q.other])v+=': '+c[q.other];if(q.unit&&v&&c[q.unit])v+=' '+c[q.unit];return v}
+
+/* ---------- corners from other sources ---------- */
+function parseLL(v){v=String(v||'').trim();let m=v.match(/(-?\d{1,2}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)/);
+ if(m){const lat=+m[1],lon=+m[2];if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return {lat,lon}}
+ const dms=/(\d{1,3})\s*°\s*(\d{1,2})\s*['′]\s*([\d.]+)\s*["″]?\s*([NSEW])/gi;const parts=[...v.matchAll(dms)];
+ if(parts.length>=2){const val=q=>{let x=+q[1]+q[2]/60+q[3]/3600;if(/[SW]/i.test(q[4]))x=-x;return {x,ax:/[NS]/i.test(q[4])?'lat':'lon'}};const a=val(parts[0]),b=val(parts[1]);const o={};o[a.ax]=a.x;o[b.ax]=b.x;if(o.lat!=null&&o.lon!=null)return o}
+ return null}
+function addCorner(lat,lon,src){S.plots[cur].corners.push({lat:+lat.toFixed(7),lon:+lon.toFixed(7),acc:null,src,t:new Date().toISOString()});save();render();document.getElementById('s-gps').scrollIntoView();toast(`Corner ${S.plots[cur].corners.length} added`)}
+function ask(title,body,yes='Yes'){return new Promise(res=>{const m=document.getElementById('askModal');document.getElementById('askTitle').textContent=title;document.getElementById('askBody').textContent=body;const y=document.getElementById('askYes'),n=document.getElementById('askNo');y.textContent=yes;const done=v=>{m.classList.remove('show');y.onclick=n.onclick=null;res(v)};y.onclick=()=>done(true);n.onclick=()=>done(false);m.classList.add('show')})}
+async function pasteCorner(){let txt='';try{txt=await navigator.clipboard.readText()}catch(e){}
+ const ll=parseLL(txt);
+ if(!ll){const box=document.getElementById('manualc');box.focus();toast(txt?'The copied text is not a coordinate. In Google Maps, tap the coordinates to copy them.':'Long-press the box below and tap Paste',4500);return}
+ const n=S.plots[cur].corners.length+1;
+ if(await ask('Add this corner?',`Add ${ll.lat.toFixed(6)}, ${ll.lon.toFixed(6)} as corner ${n}${S.plots.length>1?' of Plot '+(cur+1):''}?`,'Add corner'))addCorner(ll.lat,ll.lon,'paste')}
+let gmOpened=false;
+function openGmaps(){const p=S.plots[cur].corners;const at=MAP.me||(p.length?p[p.length-1]:null)||MAP.centerLL();
+ gmOpened=true;window.open(`https://www.google.com/maps/@?api=1&map_action=map&center=${at.lat.toFixed(6)},${at.lon.toFixed(6)}&zoom=19&basemap=satellite`,'_blank')}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gmOpened){gmOpened=false;setTimeout(()=>{const b=document.querySelector('[data-paste]');if(b){b.scrollIntoView({block:'center'});toast('Copied the corner in Google Maps? Tap Paste corner',4500)}},300)}});
+
+/* ---------- offline satellite map (Sentinel-2 packs stored on the phone) ---------- */
+const MAP={ready:false,man:null,me:null,el:null,cv:null,ctx:null,cx:0,cy:0,z:9,packs:new Map(),bmp:new Map(),loading:new Set(),missing:new Set(),files:new Set(),lastPlot:-1,raf:0,watch:null,stop:false,
+ setMe(c){this.me={lat:c.latitude,lon:c.longitude,acc:c.accuracy};this.redraw()},
+ centerLL(){if(this.el&&this.ready)return {lat:wy2lat(this.cy),lon:wx2lon(this.cx)};const b=this.man&&this.man.bounds;return b?{lat:(b[1]+b[3])/2,lon:(b[0]+b[2])/2}:{lat:25.527,lon:69.012}},
+ redraw(){if(this.raf||!this.cv)return;this.raf=requestAnimationFrame(()=>{this.raf=0;mapDraw()})}};
+const lon2wx=l=>(l+180)/360, wx2lon=x=>x*360-180;
+const lat2wy=a=>{const r=a*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2};
+const wy2lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
+
+/* storage for map packs: its own database, never touched by "Start next farmer" */
+let mdb=null;
+function mapOpen(){return new Promise(res=>{try{const r=indexedDB.open('savak_map_v1',1);r.onupgradeneeded=()=>{r.result.createObjectStore('packs');r.result.createObjectStore('meta')};r.onsuccess=()=>{mdb=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})}
+function mget(st,k){return new Promise(res=>{if(!mdb)return res(null);try{const r=mdb.transaction(st).objectStore(st).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+function mput(st,k,v){return new Promise((res,rej)=>{try{const t=mdb.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error||new Error('Phone storage is full'));t.onabort=()=>rej(t.error||new Error('Phone storage is full'))}catch(e){rej(e)}})}
+function mclear(){return Promise.all(['packs','meta'].map(st=>new Promise(res=>{try{const t=mdb.transaction(st,'readwrite');t.objectStore(st).clear();t.oncomplete=res;t.onerror=res}catch(e){res()}})))}
+
+async function mapInit(){if(!(await mapOpen()))return;const man=await mget('meta','manifest');
+ if(man){MAP.man=man;MAP.ready=true;MAP.files=new Set(man.packs.map(p=>p.file))}
+ envInfo();mapMount()}
+
+/* ---------- mount: satellite canvas if downloaded, otherwise sketch + download box ---------- */
+function mapMount(){const slot=document.getElementById('mapslot');if(!slot)return;const p=S.plots[cur];
+ if(!MAP.ready){MAP.cv=null;slot.innerHTML=`${mapSVG(p.corners)}<div class="mapget">${chip('layers','teal')}<div><b>Satellite map not on this phone yet</b>Download it once on wifi: Mirpur Khas and Umerkot${MAP.size?`, about ${MAP.size} MB`:''}. After that it works with no signal.</div><button class="btn alt" data-mapdl>Download</button></div>`;return}
+ if(!MAP.el)mapBuild();
+ slot.innerHTML='';slot.appendChild(MAP.el);
+ const note=document.createElement('div');note.className='mapnote';
+ note.innerHTML=`${ico('info')}<span>Long-press the map to drop a corner. Drag a numbered pin to move it. Imagery: Sentinel-2, ${fmtMonth(MAP.man.imagery_from)} to ${fmtMonth(MAP.man.imagery_to)}. <a href="#" data-mapmenu style="color:var(--g);font-weight:600">Map options</a></span>`;
+ slot.appendChild(note);
+ MAP.cv=MAP.el.querySelector('canvas');MAP.ctx=MAP.cv.getContext('2d');
+ if(MAP.lastPlot!==cur){MAP.lastPlot=cur;mapFit()}
+ mapWatch(true);mapResize();MAP.redraw()}
+function fmtMonth(d){if(!d)return '';const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return m[+d.slice(5,7)-1]+' '+d.slice(0,4)}
+function mapBuild(){const w=document.createElement('div');w.className='mapwrap';
+ w.innerHTML=`<canvas></canvas><div class="mapctl"><button type="button" data-mz="1" aria-label="Zoom in">+</button><button type="button" data-mz="-1" aria-label="Zoom out">−</button><button type="button" data-me aria-label="My location">${ico('gps')}</button></div>`;
+ MAP.el=w;new ResizeObserver(()=>{mapResize();MAP.redraw()}).observe(w);
+ w.querySelector('.mapctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
+  if(b.dataset.mz){mapZoomAt(+b.dataset.mz,MAP.cv.clientWidth/2,MAP.cv.clientHeight/2)}
+  else if(b.dataset.me!==undefined){if(MAP.me){MAP.cx=lon2wx(MAP.me.lon);MAP.cy=lat2wy(MAP.me.lat);MAP.z=Math.max(MAP.z,17);MAP.redraw()}else toast('Waiting for GPS… stand in the open')}});
+ w.querySelector('.mapctl').addEventListener('pointerdown',e=>e.stopPropagation());
+ mapGestures(w)}
+function mapResize(){const c=MAP.cv;if(!c)return;const d=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}}
+function mapFit(){const cs=S.plots[cur].corners;
+ if(cs.length){const xs=cs.map(c=>lon2wx(c.lon)),ys=cs.map(c=>lat2wy(c.lat));const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);MAP.cx=(minx+maxx)/2;MAP.cy=(miny+maxy)/2;const W=(MAP.el&&MAP.el.clientWidth)||340,H=(MAP.el&&MAP.el.clientHeight)||400;const span=Math.max((maxx-minx)/(W-90),(maxy-miny)/(H-90),1e-12);MAP.z=Math.min(18,Math.log2(1/(span*256)));return}
+ if(MAP.me){MAP.cx=lon2wx(MAP.me.lon);MAP.cy=lat2wy(MAP.me.lat);MAP.z=16;return}
+ const b=MAP.man.bounds;MAP.cx=lon2wx((b[0]+b[2])/2);MAP.cy=lat2wy((b[1]+b[3])/2);MAP.z=9}
+function mapWatch(on){if(!('geolocation' in navigator)||!window.isSecureContext)return;
+ if(on&&MAP.watch===null&&document.visibilityState==='visible'){MAP.watch=navigator.geolocation.watchPosition(p=>{const first=!MAP.me;MAP.setMe(p.coords);if(first&&!S.plots[cur].corners.length&&MAP.z<12){mapFit();MAP.redraw()}},()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:60000})}
+ if(!on&&MAP.watch!==null){navigator.geolocation.clearWatch(MAP.watch);MAP.watch=null}}
+document.addEventListener('visibilitychange',()=>mapWatch(document.visibilityState==='visible'&&MAP.ready&&!!MAP.cv));
+
+/* ---------- tiles ---------- */
+function packFor(z,x,y){return z>=10?`p10_${x>>(z-10)}_${y>>(z-10)}.bin`:'p_low.bin'}
+function loadPack(f){if(MAP.packs.has(f))return MAP.packs.get(f);const pr=(async()=>{const blob=await mget('packs',f);if(!blob)return null;const hl=new DataView(await blob.slice(0,4).arrayBuffer()).getUint32(0,true);const hdr=JSON.parse(await blob.slice(4,4+hl).text());return {blob,idx:hdr.tiles,start:4+hl}})();MAP.packs.set(f,pr);return pr}
+async function loadTile(z,x,y){const k=`${z}/${x}/${y}`;if(MAP.loading.has(k)||MAP.missing.has(k)||MAP.bmp.has(k))return;const f=packFor(z,x,y);if(!MAP.files.has(f)){MAP.missing.add(k);return}
+ MAP.loading.add(k);try{const pk=await loadPack(f);const e=pk&&pk.idx[k];if(!e){MAP.missing.add(k);return}
+  const bm=await createImageBitmap(pk.blob.slice(pk.start+e[0],pk.start+e[0]+e[1],'image/webp'));MAP.bmp.set(k,bm);
+  if(MAP.bmp.size>260){const old=MAP.bmp.keys().next().value;const o=MAP.bmp.get(old);MAP.bmp.delete(old);o&&o.close&&o.close()}
+  MAP.redraw()}catch(e){MAP.missing.add(k)}finally{MAP.loading.delete(k)}}
+function tileBmp(k){const b=MAP.bmp.get(k);if(b){MAP.bmp.delete(k);MAP.bmp.set(k,b)}return b}
+
+/* ---------- drawing ---------- */
+function w2s(wx,wy){const s=256*2**MAP.z,c=MAP.cv;return [(wx-MAP.cx)*s+c.clientWidth/2,(wy-MAP.cy)*s+c.clientHeight/2]}
+function s2ll(sx,sy){const s=256*2**MAP.z,c=MAP.cv;return {lon:wx2lon(MAP.cx+(sx-c.clientWidth/2)/s),lat:wy2lat(MAP.cy+(sy-c.clientHeight/2)/s)}}
+function mapDraw(){const c=MAP.cv,x=MAP.ctx;if(!c||!c.isConnected)return;mapResize();const d=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;
+ x.setTransform(d,0,0,d,0,0);x.fillStyle='#CBD3CA';x.fillRect(0,0,W,H);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ const tz=Math.max(8,Math.min(14,Math.round(MAP.z))),n=2**tz,ts=256*2**(MAP.z-tz);
+ const x0=Math.floor(MAP.cx*n-W/2/ts),x1=Math.floor(MAP.cx*n+W/2/ts),y0=Math.floor(MAP.cy*n-H/2/ts),y1=Math.floor(MAP.cy*n+H/2/ts);
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){if(ty<0||ty>=n)continue;const sx=(tx-MAP.cx*n)*ts+W/2,sy=(ty-MAP.cy*n)*ts+H/2;const k=`${tz}/${tx}/${ty}`;const bm=tileBmp(k);
+  if(bm){x.drawImage(bm,sx,sy,ts+.6,ts+.6);continue}
+  if(!MAP.missing.has(k))loadTile(tz,tx,ty);
+  for(let pz=tz-1;pz>=8;pz--){const f=2**(tz-pz),px=Math.floor(tx/f),py=Math.floor(ty/f),pb=tileBmp(`${pz}/${px}/${py}`);if(pb){const sub=256/f;x.drawImage(pb,(tx-px*f)*sub,(ty-py*f)*sub,sub,sub,sx,sy,ts+.6,ts+.6);break}}}
+ // plots
+ S.plots.forEach((p,i)=>{if(!p.corners.length)return;const pts=p.corners.map(q=>w2s(lon2wx(q.lon),lat2wy(q.lat)));const on=i===cur;
+  x.beginPath();pts.forEach((q,j)=>j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));if(pts.length>=3)x.closePath();
+  if(pts.length>=3){x.fillStyle=on?'rgba(242,182,48,.24)':'rgba(255,255,255,.14)';x.fill()}
+  x.setLineDash(on?[]:[7,5]);x.lineWidth=on?2.6:2;x.strokeStyle=on?'#F2B630':'rgba(255,255,255,.9)';x.stroke();x.setLineDash([]);
+  if(!on&&pts.length){const cx=pts.reduce((s,q)=>s+q[0],0)/pts.length,cy=pts.reduce((s,q)=>s+q[1],0)/pts.length;label(x,`Plot ${i+1}`,cx,cy)}
+  if(on)pts.forEach((q,j)=>{x.beginPath();x.arc(q[0],q[1],12,0,7);x.fillStyle='#0B3D2B';x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();x.fillStyle='#F2B630';x.font='700 12.5px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(j+1),q[0],q[1]+.5)})});
+ // me
+ if(MAP.me){const [mx,my]=w2s(lon2wx(MAP.me.lon),lat2wy(MAP.me.lat));const r=MAP.me.acc/mpp(MAP.me.lat);if(r>9){x.beginPath();x.arc(mx,my,r,0,7);x.fillStyle='rgba(37,99,235,.14)';x.fill();x.lineWidth=1;x.strokeStyle='rgba(37,99,235,.5)';x.stroke()}
+  x.beginPath();x.arc(mx,my,7.5,0,7);x.fillStyle='#2563EB';x.fill();x.lineWidth=2.5;x.strokeStyle='#fff';x.stroke()}
+ // scale bar + credit
+ const m=mpp(wy2lat(MAP.cy));let L=Math.pow(10,Math.floor(Math.log10(90*m)));if(L*5/m<=90)L*=5;else if(L*2/m<=90)L*=2;const bl=L/m;
+ x.fillStyle='rgba(255,255,255,.85)';x.fillRect(8,H-26,bl+12,18);x.fillStyle='#15201A';x.fillRect(14,H-12,bl,2.5);x.font='600 10.5px system-ui,sans-serif';x.textAlign='left';x.textBaseline='alphabetic';x.fillText(L>=1000?L/1000+' km':L+' m',14,H-15);
+ x.font='10px system-ui,sans-serif';x.textAlign='right';const cr=(MAP.man&&MAP.man.attribution)||'';const tw=x.measureText(cr).width;x.fillStyle='rgba(255,255,255,.75)';x.fillRect(W-tw-12,H-17,tw+8,15);x.fillStyle='#333';x.fillText(cr,W-8,H-6);
+ if(MAP.z>14.6){x.font='600 11px system-ui,sans-serif';x.textAlign='left';const t='Zoomed past image detail (10 m)';const w2=x.measureText(t).width;x.fillStyle='rgba(11,61,43,.78)';x.fillRect(8,8,w2+14,22);x.fillStyle='#fff';x.fillText(t,15,23)}}
+function label(x,t,cx,cy){x.font='700 12px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=3.5;x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(t,cx,cy);x.fillStyle='#fff';x.fillText(t,cx,cy)}
+function mpp(lat){return 40075016.686*Math.cos(lat*Math.PI/180)/(256*2**MAP.z)}
+function mapZoomAt(dz,sx,sy){const before=s2ll(sx,sy);MAP.z=Math.max(7,Math.min(19.5,MAP.z+dz));const s=256*2**MAP.z,c=MAP.cv;MAP.cx=lon2wx(before.lon)-(sx-c.clientWidth/2)/s;MAP.cy=lat2wy(before.lat)-(sy-c.clientHeight/2)/s;MAP.redraw()}
+
+/* ---------- gestures: pan, pinch, long-press to add, drag pins ---------- */
+function mapGestures(w){const P=new Map();let lp=null,drag=null,start=null,pinch=null,lastTap=0;
+ const pos=e=>{const r=w.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ w.addEventListener('pointerdown',e=>{w.setPointerCapture(e.pointerId);const p=pos(e);P.set(e.pointerId,p);
+  if(P.size===1){start={p,cx:MAP.cx,cy:MAP.cy,moved:false};drag=null;
+   const cs=S.plots[cur].corners;let best=26;cs.forEach((q,i)=>{const s=w2s(lon2wx(q.lon),lat2wy(q.lat)),dd=Math.hypot(s[0]-p[0],s[1]-p[1]);if(dd<best){best=dd;drag={i,orig:{...q}}}});
+   clearTimeout(lp);if(!drag)lp=setTimeout(()=>{if(start&&!start.moved&&P.size===1){const ll=s2ll(p[0],p[1]);try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}start=null;mapAddCorner(ll)}},600)}
+  else{clearTimeout(lp);drag=null;const a=[...P.values()];pinch={d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),z:MAP.z,m:[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2]}}});
+ w.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=pos(e);P.set(e.pointerId,p);
+  if(P.size>=2&&pinch){const a=[...P.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),m=[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2];
+   const ll=s2ll(pinch.m[0],pinch.m[1]);MAP.z=Math.max(7,Math.min(19.5,pinch.z+Math.log2(d/pinch.d)));const s=256*2**MAP.z,c=MAP.cv;MAP.cx=lon2wx(ll.lon)-(m[0]-c.clientWidth/2)/s;MAP.cy=lat2wy(ll.lat)-(m[1]-c.clientHeight/2)/s;pinch.m=m;pinch.z=MAP.z;pinch.d=d;MAP.redraw();return}
+  if(!start)return;const dx=p[0]-start.p[0],dy=p[1]-start.p[1];if(Math.hypot(dx,dy)>7){start.moved=true;clearTimeout(lp)}
+  if(drag&&start.moved){const ll=s2ll(p[0],p[1]);const q=S.plots[cur].corners[drag.i];q.lat=+ll.lat.toFixed(7);q.lon=+ll.lon.toFixed(7);MAP.redraw();return}
+  if(start.moved){const s=256*2**MAP.z;MAP.cx=start.cx-dx/s;MAP.cy=start.cy-dy/s;MAP.redraw()}});
+ const end=async e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);clearTimeout(lp);
+  if(P.size===1){const p=[...P.values()][0];start={p,cx:MAP.cx,cy:MAP.cy,moved:true};pinch=null;return}
+  if(P.size===0){pinch=null;
+   if(drag&&start&&start.moved){const d=drag;drag=null;start=null;const q=S.plots[cur].corners[d.i];
+    if(d.orig.acc!=null&&!(await ask('Move this GPS corner?',`Corner ${d.i+1} was measured by GPS (±${Math.round(d.orig.acc)} m). Moving it replaces the GPS reading with the map position.`,'Move it'))){Object.assign(q,d.orig);MAP.redraw();return}
+    q.acc=null;q.src='map';delete q.n;save();render();toast(`Corner ${d.i+1} moved`);return}
+   if(start&&!start.moved&&!drag){const now=Date.now();if(now-lastTap<320){const p=pos(e);mapZoomAt(1,p[0],p[1]);lastTap=0}else lastTap=now}
+   drag=null;start=null}};
+ w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
+ w.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);mapZoomAt(-e.deltaY/300,p[0],p[1])},{passive:false});
+ w.addEventListener('contextmenu',e=>e.preventDefault())}
+function mapAddCorner(ll){S.plots[cur].corners.push({lat:+ll.lat.toFixed(7),lon:+ll.lon.toFixed(7),acc:null,src:'map',t:new Date().toISOString()});save();render();toast(`Corner ${S.plots[cur].corners.length} added from map: drag to adjust`)}
+
+/* ---------- download, update, remove ---------- */
+async function mapFetchManifest(){const r=await fetch('tiles/manifest.json',{cache:'no-store'});if(!r.ok)throw new Error('Map is not published yet ('+r.status+')');return r.json()}
+async function mapDownload(){if(!mdb){alert('This phone cannot store the map here. Open the form from the Savak app icon.');return}
+ if(!navigator.onLine){alert('Connect to wifi first, then tap Download again.');return}
+ const modal=document.getElementById('mapModal'),bar=document.getElementById('mapDlBar'),txt=document.getElementById('mapDlTxt');
+ MAP.stop=false;document.getElementById('mapDlTitle').textContent='Downloading satellite map';txt.textContent='Checking…';bar.style.width='0';modal.classList.add('show');
+ try{const man=await mapFetchManifest();const have=(await mget('meta','have'))||{};
+  const todo=man.packs.filter(p=>have[p.file]!==man.version);const total=man.packs.reduce((s,p)=>s+p.bytes,0);let done=total-todo.reduce((s,p)=>s+p.bytes,0);
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();if(navigator.storage&&navigator.storage.estimate){const est=await navigator.storage.estimate();const need=total-done;if(est.quota&&est.quota-est.usage<need*1.15)throw new Error(`Not enough free space: the map needs ${(need/1048576).toFixed(0)} MB. Free some space on the phone and try again.`)}}catch(e){if(/space/.test(e.message))throw e}
+  const show=()=>{bar.style.width=(done/total*100).toFixed(1)+'%';txt.textContent=`${(done/1048576).toFixed(0)} of ${(total/1048576).toFixed(0)} MB · ${Math.round(done/total*100)}%`};show();
+  for(const p of todo){if(MAP.stop)break;let ok=false;
+   for(let attempt=0;attempt<3&&!ok&&!MAP.stop;attempt++){try{const r=await fetch('tiles/'+p.file+'?v='+man.version,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+     const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done:fin,value}=await rd.read();if(fin)break;parts.push(value);got+=value.length;done+=value.length;show();if(MAP.stop){try{rd.cancel()}catch(e){}break}}
+     if(MAP.stop){done-=got;break}
+     if(got!==p.bytes){done-=got;throw new Error('incomplete')}
+     await mput('packs',p.file,new Blob(parts));have[p.file]=man.version;await mput('meta','have',have);ok=true}
+    catch(e){if(/space|quota|full/i.test(e.message||String(e)))throw new Error('The phone storage is full. Free some space and tap Download again to resume.');if(attempt===2)throw new Error('The connection dropped. Tap Download again to resume where it stopped.')}}}
+  if(MAP.stop){modal.classList.remove('show');toast('Stopped. Tap Download to resume.',4000);return}
+  await mput('meta','manifest',man);MAP.man=man;MAP.files=new Set(man.packs.map(p=>p.file));MAP.ready=true;MAP.packs.clear();MAP.missing.clear();MAP.bmp.forEach(b=>b.close&&b.close());MAP.bmp.clear();MAP.lastPlot=-1;
+  modal.classList.remove('show');render();document.getElementById('s-gps').scrollIntoView();toast('Satellite map saved on this phone',4000)}
+ catch(e){modal.classList.remove('show');alert(e.message||String(e))}}
+document.getElementById('mapDlStop').onclick=()=>{MAP.stop=true;document.getElementById('mapDlTxt').textContent='Stopping…'};
+async function mapMenu(){const sz=MAP.man?(MAP.man.total_bytes/1048576).toFixed(0):'?';
+ if(await ask('Satellite map',`${MAP.man.name}: ${sz} MB on this phone, imagery ${fmtMonth(MAP.man.imagery_from)} to ${fmtMonth(MAP.man.imagery_to)}. Check for a newer map (needs wifi)?`,'Check for update')){
+  try{const man=await mapFetchManifest();if(man.version===MAP.man.version){toast('The map is up to date');return}await mapDownload()}catch(e){alert(e.message)}return}
+ if(await ask('Remove the satellite map?','This frees the space on the phone. Farmer forms are not affected. You can download it again on wifi.','Remove map')){await mclear();MAP.ready=false;MAP.man=null;MAP.files.clear();MAP.packs.clear();MAP.bmp.clear();mapWatch(false);MAP.el=null;MAP.lastPlot=-1;render();toast('Satellite map removed')}}
+app.addEventListener('click',e=>{const t=e.target.closest('[data-mapdl],[data-mapmenu]');if(!t)return;e.preventDefault();if(t.dataset.mapdl!==undefined)mapDownload();else mapMenu()});
+(async()=>{try{if(navigator.onLine&&location.protocol==='https:'){const m=await mapFetchManifest();MAP.size=Math.round(m.total_bytes/1048576);if(!MAP.ready){const s=document.querySelector('.mapget b');if(s)mapMount()}}}catch(e){}})();
+
 /* ---------- ZIP writer (stored, no compression) ---------- */
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
@@ -307,12 +560,14 @@ async function zip(files,mime='application/zip'){const enc=new TextEncoder(),par
  const cs=cen.reduce((s,p)=>s+p.byteLength,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
  return new Blob([...parts,...cen,e.buffer],{type:mime})}
 
+
 /* ---------- KML ---------- */
 function kml(){const x=s=>esc(s);const pl=S.plots.map((p,i)=>({p,i})).filter(o=>o.p.corners.length>=3);
  const poly=pl.map(({p,i})=>{const cs=[...p.corners,p.corners[0]].map(c=>`${c.lon},${c.lat},0`).join(' ');const ac=(areaM2(p.corners)/4046.856).toFixed(2);
-  return `<Placemark><name>${x(base())} - Plot ${i+1}</name><description>${x(`${ac} acres (GPS). ${p.corners.length} corners. Visit ${S.date}. Field officer: ${S.fo}.`)}</description><styleUrl>#plot</styleUrl><ExtendedData><Data name="Farmer"><value>${x(S.farmer)}</value></Data><Data name="Village"><value>${x(S.village)}</value></Data><Data name="Plot"><value>${i+1}</value></Data><Data name="Area_acres"><value>${ac}</value></Data><Data name="Visit_date"><value>${x(S.date)}</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>${cs}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`}).join('');
- const pts=S.plots.map((p,i)=>p.corners.map((c,j)=>`<Placemark><name>Plot ${i+1} corner ${j+1}</name><description>${c.acc!=null?'GPS ±'+Math.round(c.acc)+' m':'typed'}</description><styleUrl>#pt</styleUrl><Point><coordinates>${c.lon},${c.lat},0</coordinates></Point></Placemark>`).join('')).join('');
+  return `<Placemark><name>${x(base())} - Plot ${i+1}</name><description>${x(`${ac} acres (measured). ${p.corners.length} corners. Visit ${S.date}. Field officer: ${S.fo}.`)}</description><styleUrl>#plot</styleUrl><ExtendedData><Data name="Farmer"><value>${x(S.farmer)}</value></Data><Data name="Village"><value>${x(S.village)}</value></Data><Data name="Plot"><value>${i+1}</value></Data><Data name="Area_acres"><value>${ac}</value></Data><Data name="Visit_date"><value>${x(S.date)}</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>${cs}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`}).join('');
+ const pts=S.plots.map((p,i)=>p.corners.map((c,j)=>`<Placemark><name>Plot ${i+1} corner ${j+1}</name><description>${c.acc!=null?'GPS ±'+Math.round(c.acc)+' m':c.src==='map'?'placed on satellite map':c.src==='paste'?'pasted from Google Maps':'typed'}</description><styleUrl>#pt</styleUrl><Point><coordinates>${c.lon},${c.lat},0</coordinates></Point></Placemark>`).join('')).join('');
  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(base())}</name><Style id="plot"><LineStyle><color>ff3d800b</color><width>3</width></LineStyle><PolyStyle><color>553d8015</color></PolyStyle></Style><Style id="pt"><IconStyle><scale>0.7</scale></IconStyle></Style>${poly}<Folder><name>Corners</name>${pts}</Folder></Document></kml>`}
+
 
 function x(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'')}
 function run(t,o={}){const pr=`${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}<w:sz w:val="${o.sz||20}"/>`;return String(t??'').split('\n').map((l,i)=>`${i?'<w:r><w:br/></w:r>':''}<w:r><w:rPr>${pr}</w:rPr><w:t xml:space="preserve">${x(l)}</w:t></w:r>`).join('')}
@@ -322,6 +577,7 @@ function table(rows,widths){const b='<w:top w:val="single" w:sz="4" w:color="BFC
  return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblBorders>${b}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.join('')}</w:tbl>${para('',{after:120})}`}
 function heading(t){return para('',{before:200,after:100,keep:true,raw:run(t,{b:true,sz:26,color:'0B3D2B'})})}
 const TW=9906;
+
 /* ---------- Word report ---------- */
 async function docx(){const imgs=[];let pid=1;
  function pic(bytes,ext,wpx,hpx,maxCm,maxHcm){let cx=Math.round(maxCm*360000),cy=Math.round(cx*hpx/wpx);const mh=Math.round(maxHcm*360000);if(cy>mh){cy=mh;cx=Math.round(cy*wpx/hpx)}const n=pid++;const rid='rIdImg'+n;imgs.push({rid,name:`image${n}.${ext}`,bytes});
@@ -332,14 +588,14 @@ async function docx(){const imgs=[];let pid=1;
  let body='';
  body+=para('',{after:40,raw:run('SAVAK',{b:true,sz:34,color:'15803D'})+run('  Field Verification Report',{b:true,sz:34,color:'0B3D2B'})});
  body+=para(`Resources Future Pakistan · Visit on ${S.date||'—'} · Generated ${new Date().toLocaleString()}`,{sz:17,color:'5F6B64',after:160});
- const rows=[sec('Farmer'),kv('Farmer name',S.farmer),kv('Village / UC',S.village),kv('Date of visit',S.date),kv('Total area for Savak (stated)',S.total?S.total+' acres':''),kv('Field officer',S.fo)];
- S.plots.forEach((p,i)=>{const lab=S.plots.length>1?`GPS boundary: Plot ${i+1}`:'GPS boundary';rows.push(sec(lab));
-  if(p.corners.length>=3)rows.push(kv('Area measured by GPS',`${(areaM2(p.corners)/4046.856).toFixed(2)} acres (${Math.round(areaM2(p.corners)).toLocaleString()} m²), boundary ${Math.round(perim(p.corners))} m`));
+ const rows=[sec('Personal details'),kv('Farmer name',S.farmer),kv('Phone number',S.phone),kv('WhatsApp number',S.wa),kv('Village / UC',S.village),kv('Date of visit',S.date),kv('Total area for Savak (stated)',S.total?S.total+' acres':''),kv('Field officer',S.fo)];
+ S.plots.forEach((p,i)=>{const lab=S.plots.length>1?`KML boundary: Plot ${i+1}`:'KML boundary';rows.push(sec(lab));
+  if(p.corners.length>=3)rows.push(kv('Area measured',`${(areaM2(p.corners)/4046.856).toFixed(2)} acres (${Math.round(areaM2(p.corners)).toLocaleString()} m²), boundary ${Math.round(perim(p.corners))} m`));
   else rows.push(kv('Boundary','Not complete (fewer than 3 corners)'));
-  p.corners.forEach((c,j)=>rows.push(kv(`Corner ${j+1}`,`${c.lat.toFixed(6)}, ${c.lon.toFixed(6)}${c.acc!=null?'  (GPS ±'+Math.round(c.acc)+' m)':'  (typed)'}`)));
+  p.corners.forEach((c,j)=>rows.push(kv(`Corner ${j+1}`,`${c.lat.toFixed(6)}, ${c.lon.toFixed(6)}${c.acc!=null?'  (GPS ±'+Math.round(c.acc)+' m)':'  ('+(c.src==='map'?'placed on satellite map':c.src==='paste'?'pasted from Google Maps':'typed')+')'}`)));
   if(crosses(p.corners))rows.push(kv('Note','Boundary lines cross: corner order needs checking'))});
- CHECKS.forEach(q=>{if(q.s)rows.push(sec(q.s));else rows.push(kv(`${q.n}. ${q.l}`,answer(q)))});
- rows.push(sec('Photos and video taken'));PHOTO_CATS.forEach(c=>rows.push(kv(c.l,S.media[c.k].length?S.media[c.k].length+(c.video?' video':' photo')+(S.media[c.k].length>1?'s':''):'None')));
+ CHECKS.forEach(q=>{if(q.s)rows.push(sec('Land details: '+q.s));else rows.push(kv(`${q.n}. ${q.l}`,answer(q)))});
+ rows.push(sec('Photos and media taken'));PHOTO_CATS.forEach(c=>rows.push(kv(c.l,S.media[c.k].length?S.media[c.k].length+(c.video?' video':' photo')+(S.media[c.k].length>1?'s':''):'None')));
  rows.push(sec('Documents collected'));DOCS.forEach((d,i)=>rows.push(kv(d,S.docs[i]?'Yes':'No')));
  rows.push(sec('Agronomist decision'));rows.push(kv('Decision',S.decision));rows.push(kv('Notes / recommendation',S.notes));
  body+=table(rows,[4200,5706]);
@@ -375,9 +631,11 @@ async function newFarmer(){const ok=S.dl.all||(S.dl.form&&(S.dl.media||!mediaLis
 (async()=>{await openDB();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
  let st=null;try{st=await dbGet('state')}catch(e){}S=st&&st.v===2?st:blank();
  for(const id of Object.values(S.media).flat()){const m=await dbGet('m:'+id);if(m){MEDIA.set(id,m);if(m.kind==='img')URLS.set(id,URL.createObjectURL(m.small))}}
- render();
+ const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');hh();addEventListener('resize',hh);
+ render();mapInit();
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 })();
+
 </script>
 </body>
 </html>
