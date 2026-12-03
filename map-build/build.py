@@ -302,6 +302,19 @@ try:
         "aoi": mapping(aoi.simplify(0.01)),
         "scenes": [{"id": s["id"], "date": s["date"], "cloud": s["cc"]} for s in scenes],
     }
+    for p in manifest["packs"]:
+        p["v"] = manifest["version"]
+    manifest["base_version"] = manifest["version"]
+    try:  # keep an existing AI-sharpened layer
+        om = json.load(open(os.path.join(OUT, "manifest.json")))
+        sharp = [p for p in om.get("packs", []) if p.get("sharp") and os.path.exists(os.path.join(OUT, p["file"]))]
+        if sharp:
+            manifest["packs"] += sharp
+            manifest["sharp"] = om.get("sharp")
+            manifest["maxzoom"] = 16
+            manifest["total_bytes"] = sum(p["bytes"] for p in manifest["packs"])
+    except Exception:
+        pass
     json.dump(manifest, open(os.path.join(OUT, "manifest.json"), "w"))
     log("DONE total", round(total / 1048576, 1), "MB", total_tiles, "tiles", "time", round(time.time() - t0), "s")
 except SystemExit:

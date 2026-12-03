@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['map-build/**']
+    paths: ['map-build/build.py', 'map-build/aoi.geojson']
 permissions:
   contents: write
 concurrency:
@@ -22,7 +22,7 @@ jobs:
         run: pip install rasterio pystac-client shapely pillow numpy
       - name: Build tiles
         run: |
-          rm -rf tiles
+          rm -f tiles/p10_* tiles/p_low.bin
           python map-build/build.py tiles
       - name: Save to repo
         if: always()
