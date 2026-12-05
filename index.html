@@ -348,7 +348,24 @@ document.getElementById('gpsSave').onclick=()=>{if(!reads.length)return;const f=
 
 
 function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const i=new Image();i.onload=()=>res({i,u});i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Cannot read this image'))};i.src=u})}
-function scaleTo(img,max,q){const W=img.naturalWidth,H=img.naturalHeight,k=Math.min(1,max/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);return new Promise(res=>c.toBlob(b=>{c.width=c.height=1;res({blob:b,w,h})},'image/jpeg',q))}
+/* timestamp burned into every photo: date, time, GPS (when known), farmer and village */
+function stampDraw(x,w,h,lines){if(!lines)return;const fs=Math.max(11,Math.round(Math.min(w,h)*0.026)),lh=Math.round(fs*1.3),pad=Math.round(fs*0.7);
+ x.font=`600 ${fs}px system-ui,-apple-system,Roboto,Arial,sans-serif`;let f=fs;const maxW=w-pad*2;
+ const widest=()=>Math.max(...lines.map(l=>x.measureText(l).width));while(widest()>maxW&&f>9){f--;x.font=`600 ${f}px system-ui,-apple-system,Roboto,Arial,sans-serif`}
+ const bh=lh*lines.length+pad*1.4;const g=x.createLinearGradient(0,h-bh*1.6,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.45,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,.62)');x.fillStyle=g;x.fillRect(0,h-bh*1.6,w,bh*1.6);
+ x.textBaseline='alphabetic';x.textAlign='left';x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=Math.round(f*0.25);x.fillStyle='rgba(255,255,255,.96)';
+ lines.forEach((l,i)=>x.fillText(l,pad,h-pad-(lines.length-1-i)*lh));x.shadowBlur=0}
+function scaleTo(img,max,q,lines){const W=img.naturalWidth,H=img.naturalHeight,k=Math.min(1,max/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);stampDraw(x,w,h,lines);return new Promise(res=>c.toBlob(b=>{c.width=c.height=1;res({blob:b,w,h})},'image/jpeg',q))}
+function fixNow(){return new Promise(res=>{if(MAP.me&&MAP.meT&&Date.now()-MAP.meT<120000)return res(MAP.me);if(!('geolocation' in navigator)||!window.isSecureContext)return res(null);
+ navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy}),()=>res(null),{enableHighAccuracy:true,timeout:6000,maximumAge:60000})})}
+const pad2=n=>String(n).padStart(2,'0');
+function fmtStamp(d){const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const o=-d.getTimezoneOffset(),tz=`UTC${o>=0?'+':'-'}${pad2(Math.floor(Math.abs(o)/60))}${o%60?':'+pad2(Math.abs(o)%60):''}`;
+ return `${pad2(d.getDate())} ${M[d.getMonth()]} ${d.getFullYear()}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())} ${tz}`}
+async function stampLines(file,cat){const now=Date.now(),taken=file.lastModified&&file.lastModified<=now+60000?file.lastModified:now;const fresh=now-taken<10*60000;
+ const fix=fresh?await fixNow():null;
+ const l1=`${fmtStamp(new Date(taken))}  ·  ${fix?`${fix.lat.toFixed(6)}, ${fix.lon.toFixed(6)} (±${Math.round(fix.acc)} m)`:fresh?'GPS not available':'GPS not recorded (photo uploaded later)'}`;
+ const l2=['Savak',S.farmer,S.village,cat.f].filter(x=>String(x||'').trim()).join('  ·  ');
+ return {lines:[l1,l2],taken:new Date(taken).toISOString(),gps:fix}}
 
 /* ---------- media ---------- */
 async function addFiles(k,files){const list=S.media[k],cat=PHOTO_CATS.find(c=>c.k===k);let n=0;
@@ -356,7 +373,7 @@ async function addFiles(k,files){const list=S.media[k],cat=PHOTO_CATS.find(c=>c.
   busy(true,cat.video?'Saving video…':'Saving photo…');
   try{let rec;
    if(cat.video||file.type.startsWith('video')){rec={id:uid(),kind:'video',full:file,ext:(file.name.split('.').pop()||'mp4').toLowerCase().slice(0,5),size:file.size,type:file.type||'video/mp4'};if(file.size>60*1048576)toast('Large video: keep it to 10–15 seconds',4000)}
-   else{const {i,u}=await loadImg(file);const full=await scaleTo(i,FULL_MAX,FULL_Q);const small=await scaleTo(i,SMALL_MAX,SMALL_Q);URL.revokeObjectURL(u);rec={id:uid(),kind:'img',full:full.blob,small:small.blob,w:full.w,h:full.h,sw:small.w,sh:small.h,ext:'jpg',size:full.blob.size,type:'image/jpeg'}}
+   else{const st=await stampLines(file,cat);const {i,u}=await loadImg(file);const full=await scaleTo(i,FULL_MAX,FULL_Q,st.lines);const small=await scaleTo(i,SMALL_MAX,SMALL_Q,st.lines);URL.revokeObjectURL(u);rec={id:uid(),kind:'img',full:full.blob,small:small.blob,w:full.w,h:full.h,sw:small.w,sh:small.h,ext:'jpg',size:full.blob.size,type:'image/jpeg',taken:st.taken,gps:st.gps}}
    rec.t=new Date().toISOString();await dbPut('m:'+rec.id,rec);MEDIA.set(rec.id,rec);if(rec.kind==='img')URLS.set(rec.id,URL.createObjectURL(rec.small));list.push(rec.id);n++}
   catch(e){toast('Could not save: '+e.message,4000)}}
  busy(false);save();render();if(n)toast(n===1?'Saved':'Saved '+n+' files');document.getElementById('s-photos').scrollIntoView()}
@@ -455,7 +472,7 @@ async function handleShare(){if(!/[?&]shared=1/.test(location.search))return;his
 
 /* ---------- offline satellite map (Sentinel-2 packs stored on the phone) ---------- */
 const MAP={ready:false,man:null,me:null,el:null,cv:null,ctx:null,cx:0,cy:0,z:9,packs:new Map(),bmp:new Map(),loading:new Set(),missing:new Set(),files:new Set(),lastPlot:-1,raf:0,watch:null,stop:false,
- setMe(c){this.me={lat:c.latitude,lon:c.longitude,acc:c.accuracy};this.redraw()},
+ setMe(c){this.me={lat:c.latitude,lon:c.longitude,acc:c.accuracy};this.meT=Date.now();this.redraw()},
  centerLL(){if(this.el&&this.ready)return {lat:wy2lat(this.cy),lon:wx2lon(this.cx)};const b=this.man&&this.man.bounds;return b?{lat:(b[1]+b[3])/2,lon:(b[0]+b[2])/2}:{lat:25.527,lon:69.012}},
  redraw(){if(this.raf||!this.cv)return;this.raf=requestAnimationFrame(()=>{this.raf=0;mapDraw()})}};
 const lon2wx=l=>(l+180)/360, wx2lon=x=>x*360-180;
