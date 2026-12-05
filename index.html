@@ -90,11 +90,16 @@ svg.map{width:100%;height:auto;background:#fff;border:1px solid var(--line);bord
 .area b{display:block;font-size:20px;color:var(--deep)}.area span{font-size:12.5px;color:var(--mute)}
 .warnbox{background:#FFF7E6;border:1px solid #F6D58B;color:#7a4b00;border-radius:12px;padding:9px 11px;font-size:14.5px;margin-top:8px}
 .manual{display:flex;gap:7px;margin-top:9px}.manual input{flex:1;min-height:48px}
-.mapwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#DCE3DC;height:min(62vh,420px);touch-action:none;user-select:none;-webkit-user-select:none}
+.mapwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#DCE3DC;height:min(74vh,504px);touch-action:none;user-select:none;-webkit-user-select:none}
 .mapwrap canvas{display:block;width:100%;height:100%}
 .mapctl{position:absolute;right:9px;top:9px;display:flex;flex-direction:column;gap:7px}
 .mapctl button{width:42px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.94);color:var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font:600 22px/1 system-ui;padding:0}
 .mapctl button.on{background:var(--deep);color:#fff}
+.measbar{position:absolute;left:8px;right:58px;bottom:30px;background:rgba(255,255,255,.95);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.2);padding:8px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.measbar[hidden]{display:none}.measbar b{font-size:15px;color:var(--deep);flex:1 1 100%}.measbar small{color:var(--mute);font-size:12px}
+.measbar button{font:inherit;font-size:13.5px;font-weight:650;border:0;border-radius:9px;padding:8px 11px;background:var(--gl);color:var(--deep)}
+.measbar button.go{background:var(--g);color:#fff}
+.reasonlist{margin:0 0 12px;padding-left:20px;color:var(--ink);font-size:14.5px;max-height:34vh;overflow:auto}
 .mapnote{font-size:13px;color:var(--mute);margin:7px 2px 0;display:flex;gap:6px;align-items:flex-start}
 .mapnote svg.i{width:16px;height:16px;margin-top:2px}
 .mapget{display:flex;gap:12px;align-items:center;border:1.5px dashed #b9d8c4;background:#F6FBF7;border-radius:14px;padding:12px;margin-top:10px}
@@ -133,7 +138,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:8px 0 0;letter
  <div class="bar"><i id="prog"></i></div>
 </header>
 <nav>
- <a href="#s-farmer">Personal</a><a href="#s-gps">KML</a><a href="#s-checks">Land</a><a href="#s-photos">Photos</a><a href="#s-docs">Documents</a><a href="#s-decision">Decision</a><a href="#s-download">Download</a>
+ <a href="#s-farmer">Personal</a><a href="#s-checks">Land</a><a href="#s-photos">Photos</a><a href="#s-docs">Documents</a><a href="#s-decision">Decision</a><a href="#s-gps">KML</a><a href="#s-download">Download</a>
 </nav>
 <main id="app"></main>
 <div class="modal" id="gpsModal"><div class="sheet">
@@ -145,6 +150,11 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:8px 0 0;letter
 <div class="modal" id="askModal"><div class="sheet">
  <h3 id="askTitle"></h3><p id="askBody"></p>
  <div class="row2"><button class="btn warn" id="askNo">Cancel</button><button class="btn" id="askYes">Yes</button></div>
+</div></div>
+<div class="modal" id="reasonModal"><div class="sheet">
+ <h3>Some fields are incomplete</h3><p>These are still empty:</p><ul class="reasonlist" id="reasonList"></ul>
+ <textarea id="reasonText" placeholder="Why is it incomplete? e.g. farmer left before soil check" style="min-height:80px"></textarea>
+ <div class="row2" style="margin-top:12px"><button class="btn warn" id="reasonNo">Go back</button><button class="btn" id="reasonYes">Download anyway</button></div>
 </div></div>
 <div class="modal" id="mapModal"><div class="sheet">
  <h3 id="mapDlTitle">Downloading satellite map</h3><p id="mapDlBody">Keep this screen open and stay on wifi.</p>
@@ -175,6 +185,9 @@ const IC={
  video:'<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ cross:'<circle cx="12" cy="12" r="9"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/>',
+ ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
  sat:'<path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/>'};
 const ico=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const chip=(n,c)=>`<span class="chip" style="--cc:var(--c-${c})">${ico(n)}</span>`;
@@ -212,6 +225,8 @@ const PHOTO_CATS=[
  {k:'video',l:'Farmer video (10–15 seconds, optional)',f:'Farmer Video',max:2,video:true}];
 const DOCS=['Form VII','Other property document','Farmer onboarding form completed'];
 const DECISION=['Approved for Mango','Conditionally approved for Mango','Approved for Chikoo','Conditionally approved for Chikoo','Conditionally disapproved','Disapproved'];
+const SRC={gps:'GPS',map:'placed on satellite map',paste:'pasted from Google Maps',earth:'from Google Earth',typed:'typed'};
+const srcText=c=>c.acc!=null?'GPS ±'+Math.round(c.acc)+' m':(SRC[c.src]||'typed');
 const FULL_MAX=2560, FULL_Q=0.9, SMALL_MAX=1200, SMALL_Q=0.75;
 
 /* ---------- storage (IndexedDB, falls back to memory) ---------- */
@@ -227,7 +242,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 let S, cur=0; const MEDIA=new Map(), URLS=new Map();
 function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function blankPlot(){return {corners:[]}}
-function blank(){return {v:2,farmer:'',phone:'',wa:'',village:'',date:today(),fo:lsGet('savak_fo')||'',total:'',c:{},plots:[blankPlot()],media:{head:[],field:[],soil:[],crop:[],docs:[],video:[]},docs:{},decision:'',notes:'',dl:{}}}
+function blank(){return {v:2,farmer:'',phone:'',wa:'',village:'',date:today(),fo:lsGet('savak_fo')||'',total:'',c:{},plots:[blankPlot()],media:{head:[],field:[],soil:[],crop:[],docs:[],video:[]},docs:{},decision:'',incomplete:'',notes:'',dl:{}}}
 let saveT=null;
 function save(){if(S.fo)lsSet('savak_fo',S.fo);clearTimeout(saveT);saveT=setTimeout(async()=>{const ok=await dbPut('state',JSON.parse(JSON.stringify(S)));document.getElementById('saved').textContent=ok?'Saved on this phone':'Not saved: keep this page open';},250);progress()}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -246,7 +261,7 @@ function thumbs(ids,where){return ids.map((id,i)=>{const m=MEDIA.get(id);if(!m)r
 function photoGroup(cat,ids){const full=ids.length>=cat.max;const acc=cat.video?'video/*':'image/*';
  return `<div class="pgrp"><div class="hd"><b>${cat.l}</b><span>${ids.length} of ${cat.max}</span></div>${ids.length?`<div class="thumbs">${thumbs(ids,cat.k)}</div>`:''}
  ${full?'':`<div class="addph"><label class="cam">${ico(cat.video?'video':'camera')}${cat.video?'Record':'Camera'}<input type="file" accept="${acc}" capture="environment" hidden data-add="${cat.k}"></label><label>${ico('upload')}Upload<input type="file" accept="${acc}" ${cat.video?'':'multiple'} hidden data-add="${cat.k}"></label></div>`}</div>`}
-function srcTag(k){return k.acc!=null?`<span class="acc ${accCls(k.acc)}">±${Math.round(k.acc)}</span>`:`<span class="src">${k.src==='map'?'map':k.src==='paste'?'pasted':'typed'}</span>`}
+function srcTag(k){return k.acc!=null?`<span class="acc ${accCls(k.acc)}">±${Math.round(k.acc)}</span>`:`<span class="src">${k.src==='map'?'map':k.src==='paste'?'pasted':k.src==='earth'?'Earth':'typed'}</span>`}
 function render(){
  if(cur>=S.plots.length)cur=S.plots.length-1;
  const p=S.plots[cur],c=S.c;
@@ -267,18 +282,6 @@ function render(){
   <div class="f"><label>Total area for Savak (acres)</label>${inp('total',S.total,'','decimal')}</div>
   <div class="f" style="margin-bottom:0"><label>Field officer</label>${inp('fo',S.fo)}</div>
  </div>
- <div class="card" id="s-gps"><h2>${chip('kml','teal')}KML file</h2><p class="lead">Add each corner of the plot in order. If the farmer has more than one plot, add each plot separately with <b>Add plot</b>.</p>
-  <div class="tabs">${S.plots.map((q,i)=>`<button type="button" class="${i===cur?'on':''}" data-go="${i}">Plot ${i+1}${q.corners.length>=3?` · ${(areaM2(q.corners)/4046.856).toFixed(1)} ac`:''}</button>`).join('')}${S.plots.length<8?`<button type="button" class="add" data-addplot>${ico('plus')}Add plot</button>`:''}</div>
-  <div class="gpsbox">
-   <div id="mapslot"></div>
-   ${p.corners.length?`<table class="corners"><tr><th>#</th><th>Latitude, longitude</th><th>±m</th><th></th></tr>${p.corners.map((k,i)=>`<tr><td>${i+1}</td><td>${k.lat.toFixed(6)}, ${k.lon.toFixed(6)}</td><td>${srcTag(k)}</td><td style="white-space:nowrap">${i?`<button class="up" data-up="${i}" aria-label="Move up">↑</button>`:''}<button data-delc="${i}">Delete</button></td></tr>`).join('')}</table>`:''}
-   ${areaBox(p.corners)}
-   <button class="btn wide" style="margin-top:10px" data-gps>${ico('gps')}Add corner ${p.corners.length+1}${multi?` to Plot ${cur+1}`:''} with GPS</button>
-   <div class="btns2"><button class="btn soft" data-gmaps>${ico('ext')}Open Google Maps</button><button class="btn soft" data-paste>${ico('paste')}Paste corner</button></div>
-   <div class="manual"><input type="text" id="manualc" placeholder="Or type: 24.882826, 67.031701" inputmode="decimal"><button class="btn alt" data-manual>Add</button></div>
-  </div>
-  ${multi?`<button type="button" class="link" data-rmplot>Remove Plot ${cur+1}</button>`:''}
- </div>
  <div class="card" id="s-checks"><h2>${chip('land','green')}Land details</h2>${checks}</div>
  <div class="card" id="s-photos"><h2>${chip('camera','amber')}Photos and media</h2><p class="lead">Tap Camera to take a photo now. Up to 4 of each.</p>
   ${PHOTO_CATS.map(k=>photoGroup(k,S.media[k.k])).join('')}
@@ -286,12 +289,23 @@ function render(){
  <div class="card" id="s-docs"><h2>${chip('doc','blue')}Documents collected</h2><div style="height:10px"></div>${DOCS.map((o,i)=>`<div class="tick ${S.docs[i]?'on':''}" data-tick="${i}"><span class="box">${S.docs[i]?'✓':''}</span><span>${esc(o)}</span></div>`).join('')}</div>
  <div class="card" id="s-decision"><h2>${chip('check','violet')}Agronomist decision</h2><div style="height:12px"></div>${chipsH('decision',DECISION,S.decision,false)}
   <div class="f" style="margin-top:16px;margin-bottom:0"><label>Notes / recommendation</label><textarea data-bind="notes">${esc(S.notes)}</textarea></div></div>
- <div class="card" id="s-download"><h2>${chip('download','green')}Download</h2><p class="lead">Files go to this phone's Downloads folder. Download everything before starting the next farmer.</p>
+ <div class="card" id="s-gps"><h2>${chip('kml','teal')}KML file</h2><p class="lead">Do this last, once the questions are done. Move the map so the crosshair sits on a corner and tap <b>Add corner here</b>, in order round the field. For more than one plot, tap <b>Add plot</b>.</p>
+  <div class="tabs">${S.plots.map((q,i)=>`<button type="button" class="${i===cur?'on':''}" data-go="${i}">Plot ${i+1}${q.corners.length>=3?` · ${(areaM2(q.corners)/4046.856).toFixed(1)} ac`:''}</button>`).join('')}${S.plots.length<8?`<button type="button" class="add" data-addplot>${ico('plus')}Add plot</button>`:''}</div>
+  <div class="gpsbox">
+   <div id="mapslot"></div>
+   ${p.corners.length?`<table class="corners"><tr><th>#</th><th>Latitude, longitude</th><th>±m</th><th></th></tr>${p.corners.map((k,i)=>`<tr><td>${i+1}</td><td>${k.lat.toFixed(6)}, ${k.lon.toFixed(6)}</td><td>${srcTag(k)}</td><td style="white-space:nowrap">${i?`<button class="up" data-up="${i}" aria-label="Move up">↑</button>`:''}<button data-delc="${i}">Delete</button></td></tr>`).join('')}</table>`:''}
+   ${areaBox(p.corners)}
+   ${MAP.ready?`<button class="btn wide" style="margin-top:10px" data-cross>${ico('cross')}Add corner ${p.corners.length+1}${multi?` to Plot ${cur+1}`:''} here</button>`:''}
+   <button class="btn ${MAP.ready?'alt':''} wide" style="margin-top:8px" data-gps>${ico('gps')}Add corner ${p.corners.length+1} with GPS</button>
+   <div class="btns2"><button class="btn soft" data-gmaps>${ico('ext')}Google Maps</button><button class="btn soft" data-gearth>${ico('globe')}Google Earth</button></div>
+   <div class="manual"><input type="text" id="manualc" placeholder="Paste or type: 24.882826, 67.031701" inputmode="decimal"><button class="btn soft" data-paste>${ico('paste')}Paste</button><button class="btn alt" data-manual>Add</button></div>
+   <p class="mapnote">${ico('info')}<span>Drew the field in Google Earth? Export it as KML, tap Share, and choose <b>Savak Field</b>: the boundary comes straight in.</span></p>
+  </div>
+  ${multi?`<button type="button" class="link" data-rmplot>Remove Plot ${cur+1}</button>`:''}
+ </div>
+ <div class="card" id="s-download"><h2>${chip('download','green')}Download</h2><p class="lead">Files go to this phone's Downloads folder. Download before starting the next farmer.</p>
   <div class="dl">
    ${dlBtn('all','pack','green','Download all','Word report, KML, photos and video in one folder (zip)')}
-   ${dlBtn('form','doc','blue','Download form','Word report with photos (.docx)')}
-   ${dlBtn('media','image','amber','Download photos and media','Full quality, labelled, in one folder (zip)')}
-   ${dlBtn('kml','kml','teal','Download KML','Plot boundaries for Google Earth and the dashboard')}
    <button class="dlb next" data-new>${chip('next','red')}<span class="tx">Start next farmer<small>Clears this form from the phone</small></span></button>
   </div>
   <div class="env" id="env"></div>
@@ -369,6 +383,8 @@ app.addEventListener('click',e=>{const t=e.target.closest('button,[data-tick]');
  if(d.same!==undefined){S.wa=S.phone;save();render();document.getElementById('s-farmer').scrollIntoView();return}
  if(d.paste!==undefined){pasteCorner();return}
  if(d.gmaps!==undefined){openGmaps();return}
+ if(d.gearth!==undefined){openGearth();return}
+ if(d.cross!==undefined){if(!MAP.cv){toast('Open the satellite map first');return}mapAddCorner(mapCenterLL());return}
  if(d.delc!==undefined){if(!confirm(`Delete corner ${+d.delc+1}?`))return;S.plots[cur].corners.splice(+d.delc,1);save();render();toGps();return}
  if(d.up!==undefined){const c=S.plots[cur].corners,i=+d.up;[c[i-1],c[i]]=[c[i],c[i-1]];save();render();toGps();return}
  if(d.rm){const [k,id]=d.rm.split('|');removeMedia(k,id);return}
@@ -399,10 +415,43 @@ async function pasteCorner(){let txt='';try{txt=await navigator.clipboard.readTe
  if(!ll){const box=document.getElementById('manualc');box.focus();toast(txt?'The copied text is not a coordinate. In Google Maps, tap the coordinates to copy them.':'Long-press the box below and tap Paste',4500);return}
  const n=S.plots[cur].corners.length+1;
  if(await ask('Add this corner?',`Add ${ll.lat.toFixed(6)}, ${ll.lon.toFixed(6)} as corner ${n}${S.plots.length>1?' of Plot '+(cur+1):''}?`,'Add corner'))addCorner(ll.lat,ll.lon,'paste')}
-let gmOpened=false;
-function openGmaps(){const p=S.plots[cur].corners;const at=MAP.me||(p.length?p[p.length-1]:null)||MAP.centerLL();
- gmOpened=true;window.open(`https://www.google.com/maps/@?api=1&map_action=map&center=${at.lat.toFixed(6)},${at.lon.toFixed(6)}&zoom=19&basemap=satellite`,'_blank')}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gmOpened){gmOpened=false;setTimeout(()=>{const b=document.querySelector('[data-paste]');if(b){b.scrollIntoView({block:'center'});toast('Copied the corner in Google Maps? Tap Paste corner',4500)}},300)}});
+let gmOpened='';
+function hereLL(){const p=S.plots[cur].corners;return MAP.me||(MAP.cv?mapCenterLL():null)||(p.length?p[p.length-1]:null)||MAP.centerLL()}
+function openGmaps(){const at=hereLL();gmOpened='maps';window.open(`https://www.google.com/maps/@?api=1&map_action=map&center=${at.lat.toFixed(6)},${at.lon.toFixed(6)}&zoom=19&basemap=satellite`,'_blank')}
+function openGearth(){const at=hereLL();gmOpened='earth';const web=`https://earth.google.com/web/@${at.lat.toFixed(6)},${at.lon.toFixed(6)},50a,900d,35y,0h,0t,0r`;
+ if(/Android/i.test(navigator.userAgent))location.href=`intent://earth.google.com/web/@${at.lat.toFixed(6)},${at.lon.toFixed(6)},50a,900d,35y,0h,0t,0r#Intent;scheme=https;package=com.google.earth;S.browser_fallback_url=${encodeURIComponent(web)};end`;
+ else window.open(web,'_blank')}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gmOpened){const w=gmOpened;gmOpened='';setTimeout(()=>{const b=document.querySelector(w==='maps'?'[data-paste]':'[data-gearth]');if(b){b.scrollIntoView({block:'center'});toast(w==='maps'?'Copied the corner in Google Maps? Tap Paste':'Drew it in Google Earth? Export KML, Share, choose Savak Field',5000)}},300)}});
+
+/* ---------- KML / KMZ shared from Google Earth ---------- */
+async function unzipKml(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let i=0;
+ while(i+30<u.length&&dv.getUint32(i,true)===0x04034b50){const meth=dv.getUint16(i+8,true),cs=dv.getUint32(i+18,true),nl=dv.getUint16(i+26,true),xl=dv.getUint16(i+28,true);
+  const name=new TextDecoder().decode(u.subarray(i+30,i+30+nl)),st=i+30+nl+xl;
+  if(/\.kml$/i.test(name)){const data=u.subarray(st,st+cs);if(meth===0)return new TextDecoder().decode(data);
+   const ds=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(ds).text()}
+  i=st+cs}
+ throw new Error('No KML inside this KMZ file')}
+function kmlShapes(text){const x=new DOMParser().parseFromString(text,'application/xml');const out=[];
+ const coords=el=>(el.textContent||'').trim().split(/\s+/).map(t=>t.split(',').map(Number)).filter(a=>a.length>=2&&isFinite(a[0])&&isFinite(a[1])).map(a=>({lat:a[1],lon:a[0]}));
+ const pms=[...x.getElementsByTagName('Placemark')];
+ for(const pm of pms){const nm=(pm.getElementsByTagName('name')[0]||{}).textContent||'';
+  for(const pg of pm.getElementsByTagName('Polygon')){const ob=pg.getElementsByTagName('outerBoundaryIs')[0]||pg;const c=ob.getElementsByTagName('coordinates')[0];if(c){let pts=coords(c);if(pts.length>1&&Math.abs(pts[0].lat-pts[pts.length-1].lat)<1e-9&&Math.abs(pts[0].lon-pts[pts.length-1].lon)<1e-9)pts.pop();if(pts.length>=3)out.push({name:nm,pts})}}
+  if(!pm.getElementsByTagName('Polygon').length)for(const ls of pm.getElementsByTagName('LineString')){const c=ls.getElementsByTagName('coordinates')[0];if(c){let pts=coords(c);if(pts.length>1&&distM(pts[0],pts[pts.length-1])<1)pts.pop();if(pts.length>=3)out.push({name:nm,pts})}}}
+ if(!out.length){const pts=[...x.getElementsByTagName('Point')].map(p=>coords(p.getElementsByTagName('coordinates')[0]||p)[0]).filter(Boolean);if(pts.length>=3)out.push({name:'Points',pts})}
+ return out}
+async function importShapes(shapes,from){if(!shapes.length){alert('No field boundary found in the file from '+from+'.');return}
+ for(const sh of shapes){const ac=(areaM2(sh.pts)/4046.856).toFixed(2);const empty=!S.plots[cur].corners.length;const target=empty?cur+1:S.plots.length+1;
+  if(!(await ask('Add this boundary?',`${sh.name?'"'+sh.name+'": ':''}${sh.pts.length} corners, about ${ac} acres, from ${from}. Add it as Plot ${target}${S.farmer?' for '+S.farmer:''}?`,'Add boundary')))continue;
+  if(!empty){S.plots.push(blankPlot());cur=S.plots.length-1}
+  S.plots[cur].corners=sh.pts.map(q=>({lat:+q.lat.toFixed(7),lon:+q.lon.toFixed(7),acc:null,src:'earth',t:new Date().toISOString()}))}
+ MAP.lastPlot=-1;save();render();document.getElementById('s-gps').scrollIntoView();toast('Boundary added')}
+async function handleShare(){if(!/[?&]shared=1/.test(location.search))return;history.replaceState(null,'',location.pathname);
+ let c;try{c=await caches.open('savak-share')}catch(e){return}const keys=await c.keys();let shapes=[],text='';
+ for(const k of keys){const r=await c.match(k);if(k.url.endsWith('/text'))text=await r.text();else{const buf=await r.arrayBuffer();const u=new Uint8Array(buf);
+   try{const kml=(u[0]===0x50&&u[1]===0x4b)?await unzipKml(buf):new TextDecoder().decode(u);shapes=shapes.concat(kmlShapes(kml))}catch(e){alert('Could not read the shared file: '+e.message)}}
+  await c.delete(k)}
+ if(shapes.length)await importShapes(shapes,'Google Earth');
+ else if(text){const ll=parseLL(text);if(ll){if(await ask('Add this corner?',`Add ${ll.lat.toFixed(6)}, ${ll.lon.toFixed(6)} as corner ${S.plots[cur].corners.length+1}?`,'Add corner'))addCorner(ll.lat,ll.lon,'paste')}else toast('The shared item had no boundary or coordinates',4500)}}
 
 /* ---------- offline satellite map (Sentinel-2 packs stored on the phone) ---------- */
 const MAP={ready:false,man:null,me:null,el:null,cv:null,ctx:null,cx:0,cy:0,z:9,packs:new Map(),bmp:new Map(),loading:new Set(),missing:new Set(),files:new Set(),lastPlot:-1,raf:0,watch:null,stop:false,
@@ -421,7 +470,7 @@ function mput(st,k,v){return new Promise((res,rej)=>{try{const t=mdb.transaction
 function mclear(){return Promise.all(['packs','meta'].map(st=>new Promise(res=>{try{const t=mdb.transaction(st,'readwrite');t.objectStore(st).clear();t.oncomplete=res;t.onerror=res}catch(e){res()}})))}
 
 async function mapInit(){if(!(await mapOpen()))return;const man=await mget('meta','manifest');
- if(man){MAP.man=man;MAP.ready=true;MAP.files=new Set(man.packs.map(p=>p.file))}
+ if(man){MAP.man=man;MAP.ready=true;MAP.files=new Set(man.packs.map(p=>p.file));render()}
  envInfo();mapMount()}
 
 /* ---------- mount: satellite canvas if downloaded, otherwise sketch + download box ---------- */
@@ -430,7 +479,7 @@ function mapMount(){const slot=document.getElementById('mapslot');if(!slot)retur
  if(!MAP.el)mapBuild();
  slot.innerHTML='';slot.appendChild(MAP.el);
  const note=document.createElement('div');note.className='mapnote';
- note.innerHTML=`${ico('info')}<span>Long-press the map to drop a corner. Drag a numbered pin to move it. Imagery: Sentinel-2, ${fmtMonth(MAP.man.imagery_from)} to ${fmtMonth(MAP.man.imagery_to)}.${MAP.man.sharp?` ${esc(MAP.man.sharp.name)} is AI-sharpened to about 2.5 m when you zoom in (some detail is estimated).`:''} <a href="#" data-mapmenu style="color:var(--g);font-weight:600">Map options</a></span>`;
+ note.innerHTML=`${ico('info')}<span>Move the map to put the crosshair on a corner. Ruler button measures distance. Drag a numbered pin to move it. Imagery: Sentinel-2, ${fmtMonth(MAP.man.imagery_from)} to ${fmtMonth(MAP.man.imagery_to)}.${MAP.man.sharp?` ${esc(MAP.man.sharp.name)} is AI-sharpened to about 2.5 m when you zoom in (some detail is estimated).`:''} <a href="#" data-mapmenu style="color:var(--g);font-weight:600">Map options</a></span>`;
  if(MAP.newer){const u=document.createElement('div');u.className='mapget';u.innerHTML=`${chip('layers','teal')}<div><b>New map available</b>${esc(MAP.newer.name)}, about ${Math.round(MAP.newer.total_bytes/1048576)} MB. Update on wifi.</div><button class="btn alt" data-mapdl>Update</button>`;slot.appendChild(u)}
  slot.appendChild(note);
  MAP.cv=MAP.el.querySelector('canvas');MAP.ctx=MAP.cv.getContext('2d');
@@ -438,12 +487,17 @@ function mapMount(){const slot=document.getElementById('mapslot');if(!slot)retur
  mapWatch(true);mapResize();MAP.redraw()}
 function fmtMonth(d){if(!d)return '';const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return m[+d.slice(5,7)-1]+' '+d.slice(0,4)}
 function mapBuild(){const w=document.createElement('div');w.className='mapwrap';
- w.innerHTML=`<canvas></canvas><div class="mapctl"><button type="button" data-mz="1" aria-label="Zoom in">+</button><button type="button" data-mz="-1" aria-label="Zoom out">−</button><button type="button" data-me aria-label="My location">${ico('gps')}</button></div>`;
+ w.innerHTML=`<canvas></canvas><div class="mapctl"><button type="button" data-mz="1" aria-label="Zoom in">+</button><button type="button" data-mz="-1" aria-label="Zoom out">−</button><button type="button" data-me aria-label="My location">${ico('gps')}</button><button type="button" data-meas aria-label="Measure distance">${ico('ruler')}</button></div><div class="measbar" hidden><b id="measTxt"></b><small>Move the map; tap Set point at each end. Tap the ruler to finish.</small><button type="button" class="go" data-mp>Set point</button><button type="button" data-mu>Undo</button><button type="button" data-mx>Clear</button></div>`;
  MAP.el=w;new ResizeObserver(()=>{mapResize();MAP.redraw()}).observe(w);
  w.querySelector('.mapctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
   if(b.dataset.mz){mapZoomAt(+b.dataset.mz,MAP.cv.clientWidth/2,MAP.cv.clientHeight/2)}
+  else if(b.dataset.meas!==undefined){MAP.meas=MAP.meas?null:[];b.classList.toggle('on',!!MAP.meas);w.querySelector('.measbar').hidden=!MAP.meas;MAP.redraw()}
   else if(b.dataset.me!==undefined){if(MAP.me){MAP.cx=lon2wx(MAP.me.lon);MAP.cy=lat2wy(MAP.me.lat);MAP.z=Math.max(MAP.z,17);MAP.redraw()}else toast('Waiting for GPS… stand in the open')}});
  w.querySelector('.mapctl').addEventListener('pointerdown',e=>e.stopPropagation());
+ const mb=w.querySelector('.measbar');mb.addEventListener('pointerdown',e=>e.stopPropagation());
+ mb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!MAP.meas)return;e.stopPropagation();
+  if(b.dataset.mp!==undefined){MAP.meas.push(mapCenterLL());try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}}
+  else if(b.dataset.mu!==undefined)MAP.meas.pop();else if(b.dataset.mx!==undefined)MAP.meas.length=0;MAP.redraw()});
  mapGestures(w)}
 function mapResize(){const c=MAP.cv;if(!c)return;const d=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}}
 function mapFit(){const cs=S.plots[cur].corners;
@@ -484,9 +538,17 @@ function mapDraw(){const c=MAP.cv,x=MAP.ctx;if(!c||!c.isConnected)return;mapResi
   x.setLineDash(on?[]:[7,5]);x.lineWidth=on?2.6:2;x.strokeStyle=on?'#F2B630':'rgba(255,255,255,.9)';x.stroke();x.setLineDash([]);
   if(!on&&pts.length){const cx=pts.reduce((s,q)=>s+q[0],0)/pts.length,cy=pts.reduce((s,q)=>s+q[1],0)/pts.length;label(x,`Plot ${i+1}`,cx,cy)}
   if(on)pts.forEach((q,j)=>{x.beginPath();x.arc(q[0],q[1],12,0,7);x.fillStyle='#0B3D2B';x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();x.fillStyle='#F2B630';x.font='700 12.5px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(j+1),q[0],q[1]+.5)})});
+ // measure
+ if(MAP.meas){const pts=MAP.meas.map(q=>w2s(lon2wx(q.lon),lat2wy(q.lat)));x.lineWidth=3;x.strokeStyle='#F2B630';
+  if(pts.length){x.beginPath();pts.forEach((q,j)=>j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();x.setLineDash([6,5]);x.beginPath();x.moveTo(...pts[pts.length-1]);x.lineTo(W/2,H/2);x.stroke();x.setLineDash([]);
+   pts.forEach(q=>{x.beginPath();x.arc(q[0],q[1],5.5,0,7);x.fillStyle='#F2B630';x.fill();x.lineWidth=2;x.strokeStyle='#0B3D2B';x.stroke()})}
+  const all=[...MAP.meas,mapCenterLL()];let d=0;for(let i=1;i<all.length;i++)d+=distM(all[i-1],all[i]);
+  const t=document.getElementById('measTxt');if(t)t.textContent=MAP.meas.length?`${fmtDist(d)}${MAP.meas.length>=3?' · area '+(areaM2(MAP.meas)/4046.856).toFixed(2)+' acres':''}`:'Put the crosshair on the first point';}
  // me
  if(MAP.me){const [mx,my]=w2s(lon2wx(MAP.me.lon),lat2wy(MAP.me.lat));const r=MAP.me.acc/mpp(MAP.me.lat);if(r>9){x.beginPath();x.arc(mx,my,r,0,7);x.fillStyle='rgba(37,99,235,.14)';x.fill();x.lineWidth=1;x.strokeStyle='rgba(37,99,235,.5)';x.stroke()}
   x.beginPath();x.arc(mx,my,7.5,0,7);x.fillStyle='#2563EB';x.fill();x.lineWidth=2.5;x.strokeStyle='#fff';x.stroke()}
+ // crosshair
+ {const cx=W/2,cy=H/2;x.lineCap='round';for(const [lw,col] of [[4.5,'rgba(0,0,0,.55)'],[2,MAP.meas?'#F2B630':'#fff']]){x.lineWidth=lw;x.strokeStyle=col;x.beginPath();x.moveTo(cx-16,cy);x.lineTo(cx-5,cy);x.moveTo(cx+5,cy);x.lineTo(cx+16,cy);x.moveTo(cx,cy-16);x.lineTo(cx,cy-5);x.moveTo(cx,cy+5);x.lineTo(cx,cy+16);x.stroke();x.beginPath();x.arc(cx,cy,1.5,0,7);x.stroke()}x.lineCap='butt'}
  // scale bar + credit
  const m=mpp(wy2lat(MAP.cy));let L=Math.pow(10,Math.floor(Math.log10(90*m)));if(L*5/m<=90)L*=5;else if(L*2/m<=90)L*=2;const bl=L/m;
  x.fillStyle='rgba(255,255,255,.85)';x.fillRect(8,H-26,bl+12,18);x.fillStyle='#15201A';x.fillRect(14,H-12,bl,2.5);x.font='600 10.5px system-ui,sans-serif';x.textAlign='left';x.textBaseline='alphabetic';x.fillText(L>=1000?L/1000+' km':L+' m',14,H-15);
@@ -521,7 +583,10 @@ function mapGestures(w){const P=new Map();let lp=null,drag=null,start=null,pinch
  w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
  w.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);mapZoomAt(-e.deltaY/300,p[0],p[1])},{passive:false});
  w.addEventListener('contextmenu',e=>e.preventDefault())}
-function mapAddCorner(ll){S.plots[cur].corners.push({lat:+ll.lat.toFixed(7),lon:+ll.lon.toFixed(7),acc:null,src:'map',t:new Date().toISOString()});save();render();toast(`Corner ${S.plots[cur].corners.length} added from map: drag to adjust`)}
+function mapCenterLL(){const c=MAP.cv;return s2ll(c.clientWidth/2,c.clientHeight/2)}
+function distM(a,b){const R=6371008.8,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function fmtDist(m){return `${m<1000?Math.round(m).toLocaleString()+' m':(m/1000).toFixed(2)+' km'} · ${Math.round(m*3.28084).toLocaleString()} ft`}
+function mapAddCorner(ll){S.plots[cur].corners.push({lat:+ll.lat.toFixed(7),lon:+ll.lon.toFixed(7),acc:null,src:'map',t:new Date().toISOString()});save();render();toast(`Corner ${S.plots[cur].corners.length} added`)}
 
 /* ---------- download, update, remove ---------- */
 async function mapFetchManifest(){const r=await fetch('tiles/manifest.json',{cache:'no-store'});if(!r.ok)throw new Error('Map is not published yet ('+r.status+')');return r.json()}
@@ -567,7 +632,7 @@ async function zip(files,mime='application/zip'){const enc=new TextEncoder(),par
 function kml(){const x=s=>esc(s);const pl=S.plots.map((p,i)=>({p,i})).filter(o=>o.p.corners.length>=3);
  const poly=pl.map(({p,i})=>{const cs=[...p.corners,p.corners[0]].map(c=>`${c.lon},${c.lat},0`).join(' ');const ac=(areaM2(p.corners)/4046.856).toFixed(2);
   return `<Placemark><name>${x(base())} - Plot ${i+1}</name><description>${x(`${ac} acres (measured). ${p.corners.length} corners. Visit ${S.date}. Field officer: ${S.fo}.`)}</description><styleUrl>#plot</styleUrl><ExtendedData><Data name="Farmer"><value>${x(S.farmer)}</value></Data><Data name="Village"><value>${x(S.village)}</value></Data><Data name="Plot"><value>${i+1}</value></Data><Data name="Area_acres"><value>${ac}</value></Data><Data name="Visit_date"><value>${x(S.date)}</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>${cs}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`}).join('');
- const pts=S.plots.map((p,i)=>p.corners.map((c,j)=>`<Placemark><name>Plot ${i+1} corner ${j+1}</name><description>${c.acc!=null?'GPS ±'+Math.round(c.acc)+' m':c.src==='map'?'placed on satellite map':c.src==='paste'?'pasted from Google Maps':'typed'}</description><styleUrl>#pt</styleUrl><Point><coordinates>${c.lon},${c.lat},0</coordinates></Point></Placemark>`).join('')).join('');
+ const pts=S.plots.map((p,i)=>p.corners.map((c,j)=>`<Placemark><name>Plot ${i+1} corner ${j+1}</name><description>${srcText(c)}</description><styleUrl>#pt</styleUrl><Point><coordinates>${c.lon},${c.lat},0</coordinates></Point></Placemark>`).join('')).join('');
  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(base())}</name><Style id="plot"><LineStyle><color>ff3d800b</color><width>3</width></LineStyle><PolyStyle><color>553d8015</color></PolyStyle></Style><Style id="pt"><IconStyle><scale>0.7</scale></IconStyle></Style>${poly}<Folder><name>Corners</name>${pts}</Folder></Document></kml>`}
 
 
@@ -594,12 +659,12 @@ async function docx(){const imgs=[];let pid=1;
  S.plots.forEach((p,i)=>{const lab=S.plots.length>1?`KML boundary: Plot ${i+1}`:'KML boundary';rows.push(sec(lab));
   if(p.corners.length>=3)rows.push(kv('Area measured',`${(areaM2(p.corners)/4046.856).toFixed(2)} acres (${Math.round(areaM2(p.corners)).toLocaleString()} m²), boundary ${Math.round(perim(p.corners))} m`));
   else rows.push(kv('Boundary','Not complete (fewer than 3 corners)'));
-  p.corners.forEach((c,j)=>rows.push(kv(`Corner ${j+1}`,`${c.lat.toFixed(6)}, ${c.lon.toFixed(6)}${c.acc!=null?'  (GPS ±'+Math.round(c.acc)+' m)':'  ('+(c.src==='map'?'placed on satellite map':c.src==='paste'?'pasted from Google Maps':'typed')+')'}`)));
+  p.corners.forEach((c,j)=>rows.push(kv(`Corner ${j+1}`,`${c.lat.toFixed(6)}, ${c.lon.toFixed(6)}  (${srcText(c)})`)));
   if(crosses(p.corners))rows.push(kv('Note','Boundary lines cross: corner order needs checking'))});
  CHECKS.forEach(q=>{if(q.s)rows.push(sec('Land details: '+q.s));else rows.push(kv(`${q.n}. ${q.l}`,answer(q)))});
  rows.push(sec('Photos and media taken'));PHOTO_CATS.forEach(c=>rows.push(kv(c.l,S.media[c.k].length?S.media[c.k].length+(c.video?' video':' photo')+(S.media[c.k].length>1?'s':''):'None')));
  rows.push(sec('Documents collected'));DOCS.forEach((d,i)=>rows.push(kv(d,S.docs[i]?'Yes':'No')));
- rows.push(sec('Agronomist decision'));rows.push(kv('Decision',S.decision));rows.push(kv('Notes / recommendation',S.notes));
+ rows.push(sec('Agronomist decision'));rows.push(kv('Decision',S.decision));rows.push(kv('Notes / recommendation',S.notes));if(S.incomplete)rows.push(kv('Downloaded with gaps',S.incomplete));
  body+=table(rows,[4200,5706]);
  const ml=mediaList(),im=ml.filter(o=>o.m.kind==='img');
  if(im.length){body+=`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`+heading('Photos');const cells=[];
@@ -615,7 +680,19 @@ async function docx(){const imgs=[];let pid=1;
 
 /* ---------- downloads ---------- */
 function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function missingList(){const m=[];const P=[['farmer','Farmer name'],['phone','Phone number'],['wa','WhatsApp number'],['village','Village / UC'],['total','Total area for Savak'],['fo','Field officer']];
+ P.forEach(([k,l])=>{if(!String(S[k]||'').trim())m.push(l)});
+ CHECKS.forEach(q=>{if(q.k&&!S.c[q.k])m.push(`Land ${q.n}: ${q.l}`)});
+ PHOTO_CATS.filter(c=>['head','field','soil','crop'].includes(c.k)).forEach(c=>{if(!S.media[c.k].length)m.push('Photo: '+c.l)});
+ if(!DOCS.some((d,i)=>S.docs[i]))m.push('Documents: none ticked');
+ if(!S.decision)m.push('Agronomist decision');
+ S.plots.forEach((p,i)=>{if(p.corners.length<3)m.push(`KML: ${S.plots.length>1?'Plot '+(i+1):'boundary'} has fewer than 3 corners`)});
+ return m}
+function askReason(list){return new Promise(res=>{const md=document.getElementById('reasonModal'),t=document.getElementById('reasonText');document.getElementById('reasonList').innerHTML=list.map(x=>`<li>${esc(x)}</li>`).join('');t.value='';
+ const y=document.getElementById('reasonYes'),n=document.getElementById('reasonNo');const done=v=>{md.classList.remove('show');y.onclick=n.onclick=null;res(v)};
+ y.onclick=()=>{const r=t.value.trim();if(r.length<3){toast('Write a short reason first');t.focus();return}done(r)};n.onclick=()=>done(null);md.classList.add('show');setTimeout(()=>t.focus(),200)})}
 async function download(k){if(!S.farmer||!S.village||!S.date){alert('Please fill Farmer name, Village and Date of visit first.');document.getElementById('s-farmer').scrollIntoView();return}
+ if(k==='all'){const miss=missingList();if(miss.length){const r=await askReason(miss);if(r===null)return;S.incomplete=miss.join('; ')+'. Reason: '+r}else S.incomplete='';save()}
  const hasKml=S.plots.some(p=>p.corners.length>=3);const ml=mediaList();
  try{busy(true,'Preparing download…');await new Promise(r=>setTimeout(r,30));const b=base();
   if(k==='kml'){if(!hasKml){busy(false);alert('The boundary needs 3 or more corners first.');return}saveBlob(new Blob([kml()],{type:'application/vnd.google-earth.kml+xml'}),b+'.kml')}
@@ -624,7 +701,7 @@ async function download(k){if(!S.farmer||!S.village||!S.date){alert('Please fill
   else if(k==='all'){const files=[{name:`${b}/${b} - Field Report.docx`,data:await docx()}];if(hasKml)files.push({name:`${b}/${b}.kml`,data:kml()});ml.forEach(o=>files.push({name:`${b}/Photos and Media/${o.name}`,data:o.m.full}));saveBlob(await zip(files),b+'.zip')}
   S.dl[k]=new Date().toISOString();save();busy(false);render();document.getElementById('s-download').scrollIntoView();toast('Saved to Downloads',3500)}
  catch(e){busy(false);alert('Download failed: '+e.message)}}
-async function newFarmer(){const ok=S.dl.all||(S.dl.form&&(S.dl.media||!mediaList().length));
+async function newFarmer(){const ok=!!S.dl.all;
  if(!ok&&!confirm('This farmer has not been downloaded yet. Starting the next farmer will DELETE everything on this form from the phone. Continue anyway?'))return;
  if(ok&&!confirm('Start the next farmer? This form will be cleared from the phone.'))return;
  for(const id of [...MEDIA.keys()])await dbDel('m:'+id);URLS.forEach(u=>URL.revokeObjectURL(u));MEDIA.clear();URLS.clear();S=blank();cur=0;await dbPut('state',S);render();scrollTo(0,0);toast('New form ready')}
@@ -634,7 +711,7 @@ async function newFarmer(){const ok=S.dl.all||(S.dl.form&&(S.dl.media||!mediaLis
  let st=null;try{st=await dbGet('state')}catch(e){}S=st&&st.v===2?st:blank();
  for(const id of Object.values(S.media).flat()){const m=await dbGet('m:'+id);if(m){MEDIA.set(id,m);if(m.kind==='img')URLS.set(id,URL.createObjectURL(m.small))}}
  const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');hh();addEventListener('resize',hh);
- render();mapInit();
+ render();mapInit();handleShare();
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 })();
 
